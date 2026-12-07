@@ -17,7 +17,36 @@ title: Docker デプロイ
 
 ## Dockerイメージを直接使用したデプロイ
 
-### SQLiteデータベースの使用（非推奨）
+### PostgreSQL の使用（推奨）
+
+本番環境では PostgreSQL を優先して推奨します：
+
+```shell
+docker run --name new-api -d --restart always \
+  -p 3000:3000 \
+  -e SQL_DSN="postgresql://ユーザー名:パスワード@データベースホスト:5432/データベース名" \
+  -e TZ=Asia/Shanghai \
+  -v /your/data/path:/data \
+  calciumion/new-api:latest
+```
+
+<Callout type="info" title="データベースの選択">
+  本番環境では PostgreSQL を優先して推奨します。RealmAI API は引き続き MySQL
+  と互換性があります。SQLite はローカル評価や一時的なテスト向けです。
+</Callout>
+
+### MySQL の使用（互換）
+
+```shell
+docker run --name new-api -d --restart always \
+  -p 3000:3000 \
+  -e SQL_DSN="ユーザー名:パスワード@tcp(データベースホスト:3306)/データベース名" \
+  -e TZ=Asia/Shanghai \
+  -v /your/data/path:/data \
+  calciumion/new-api:latest
+```
+
+### SQLite の使用（テスト専用）
 
 ```shell
 docker run --name new-api -d --restart always \
@@ -29,21 +58,6 @@ docker run --name new-api -d --restart always \
 
 <Callout type="warn" title="注意">
   `/your/data/path` を、データを保存したいローカルパスに置き換えてください。
-</Callout>
-
-### MySQLデータベースの使用
-
-```shell
-docker run --name new-api -d --restart always \
-  -p 3000:3000 \
-  -e SQL_DSN="用户名:密码@tcp(数据库地址:3306)/数据库名" \
-  -e TZ=Asia/Shanghai \
-  -v /your/data/path:/data \
-  calciumion/new-api:latest
-```
-
-<Callout type="warn" title="注意">
-  パラメータ内のデータベース接続情報を置き換えてください。
 </Callout>
 
 ## システムへのアクセス

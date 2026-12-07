@@ -6,7 +6,7 @@ This document details the Docker Compose configuration options for RealmAI API, 
 
 ## Basic Configuration Structure
 
-The Docker Compose configuration file `docker-compose.yml` defines how the RealmAI API service and its dependent services (such as MySQL, Redis) are deployed.
+The `docker-compose.yml` file defines RealmAI API and its dependencies. The standard configuration prefers PostgreSQL with Redis; MySQL remains available as a compatible alternative.
 
 ## Standard Configuration (Recommended for Production)
 
@@ -49,7 +49,7 @@ services:
       - BATCH_UPDATE_ENABLED=true # Whether to enable batch update
     #      - STREAMING_TIMEOUT=300  # Streaming timeout in seconds, default is 120s. Increase if experiencing empty completions
     #      - SESSION_SECRET=random_string  # For multi-node deployment, this random string must be changed!
-    #      - SYNC_FREQUENCY=60  # Uncomment if regular database syncing is needed
+    #      - SYNC_FREQUENCY=60  # Cache synchronization frequency; also the maximum Session stale window with independent Redis
 
     depends_on:
       - redis
@@ -140,12 +140,14 @@ RealmAI API supports various environment variable configurations. Here are some 
 
 | Environment Variable | Description                                         | Example                               |
 | -------------------- | --------------------------------------------------- | ------------------------------------- |
-| `SQL_DSN`            | Database connection string                          | `root:123456@tcp(mysql:3306)/new-api` |
-| `REDIS_CONN_STRING`  | Redis connection string                             | `redis://redis`                       |
+| `SQL_DSN`            | Database connection string                          | `postgresql://root:123456@postgres:5432/new-api` |
+| `REDIS_CONN_STRING`  | One Redis-compatible connection endpoint            | `redis://redis`                       |
+| `REDIS_POOL_SIZE`    | Redis connection pool size                           | `10`                                  |
 | `TZ`                 | Time zone setting                                   | `Asia/Shanghai`                       |
 | `SESSION_SECRET`     | Session secret (required for multi-node deployment) | `your_random_string`                  |
+| `CRYPTO_SECRET`      | Cache-key HMAC secret; must match on nodes sharing Redis | Defaults to `SESSION_SECRET`       |
 | `NODE_TYPE`          | Node type (master/slave)                            | `master` or `slave`                   |
-| `SYNC_FREQUENCY`     | Sync frequency (seconds)                            | `60`                                  |
+| `SYNC_FREQUENCY`     | Cache synchronization frequency and maximum Session-cache stale window with independent Redis (seconds) | `60` |
 
 For a more complete list of environment variables, please refer to the [Environment Variables Configuration Guide](/en/docs/installation/config-maintenance/environment-variables).
 
@@ -164,10 +166,11 @@ services:
     ports:
       - '3000:3000'
     environment:
-      - SQL_DSN=root:123456@tcp(mysql:3306)/new-api
-      - REDIS_CONN_STRING=redis://redis
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api
+      - REDIS_CONN_STRING=redis://your-master-redis-host:6379 # May be shared with other nodes or dedicated to this node
       - SESSION_SECRET=your_unique_session_secret
       - CRYPTO_SECRET=your_unique_crypto_secret
+      - SYNC_FREQUENCY=60
       - TZ=Asia/Shanghai
     volumes:
       - ./data:/data
@@ -184,16 +187,28 @@ services:
     ports:
       - '3001:3000' # Note the different port mapping
     environment:
-      - SQL_DSN=root:123456@tcp(mysql:3306)/new-api
-      - REDIS_CONN_STRING=redis://redis
+      - SQL_DSN=postgresql://newapi:123456@your-db-host:5432/new-api # Must point to the same database as the master
+      - REDIS_CONN_STRING=redis://your-slave-redis-host:6379 # Use the master's address instead to share Redis
       - SESSION_SECRET=your_unique_session_secret # Must be the same as the master node
-      - CRYPTO_SECRET=your_unique_crypto_secret # Must be the same as the master node
+      - CRYPTO_SECRET=your_unique_crypto_secret # Must match the master when Redis is shared
       - NODE_TYPE=slave # Set as slave node
       - SYNC_FREQUENCY=60
       - TZ=Asia/Shanghai
     volumes:
       - ./data-slave:/data
 ```
+
+Both nodes must use the same `SQL_DSN` and `SESSION_SECRET`. Redis can be configured in any of these ways:
+
+| Mode | Compose configuration | Session and rate-limit behavior |
+| --- | --- | --- |
+| Shared Redis | Set the same `REDIS_CONN_STRING` and effective `CRYPTO_SECRET` on every node | Session revocation is normally immediate; Redis rate-limit quotas are shared across nodes |
+| Independent Redis per node | Give each node its own `REDIS_CONN_STRING` | Session state falls back to the database and converges within the effective `SYNC_FREQUENCY`; rate-limit quotas are counted per node and the cluster-wide allowance may scale with node count |
+| No Redis | Remove `REDIS_CONN_STRING` | Session validation reads the shared database directly; each node uses its local in-memory rate limiter |
+
+The database remains authoritative for Session state and account-level Session limits in all three modes. `SYNC_FREQUENCY` defaults to 60 seconds. Session cache reads do not renew their TTL; delayed active-cache fills retain only the unused portion of their original database-observation window. With independent Redis, a newly rotated Access JWT may briefly receive 401 responses during the convergence window.
+
+RealmAI API accepts one Redis-compatible endpoint in `REDIS_CONN_STRING` and does not natively parse Redis Cluster or Sentinel node lists. For Redis high availability, use a managed service or proxy that exposes one compatible endpoint.
 
 ## Usage
 

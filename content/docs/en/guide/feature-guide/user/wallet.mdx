@@ -1,0 +1,612 @@
+---
+title: Wallet
+description: View your balance and usage, add funds online or redeem quota, purchase subscription plans and choose a billing preference, transfer referral rewards, and view your order history.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+- In the sidebar, go to **Personal** → **Wallet**.
+- View your balance, add funds online or redeem quota, purchase subscription plans, and transfer referral rewards.
+- Model requests are charged to your wallet balance or subscription quota according to your **Billing Preference**.
+
+<Callout type="info" title="Tip">
+
+- The site determines the quota unit and how currency amounts are displayed. You can use your wallet balance only on the site. Withdrawals are unavailable.
+- Online top-ups, redemption codes, subscription plans, and referral rewards are available only after the administrator configures them. Unconfigured features are hidden or display a notice. See <a href="/en/docs/guide/feature-guide/system-settings/settings-billing#payment-gateway" target="_blank" rel="noopener noreferrer">Billing and Payment Configuration</a>.
+- If **Wallet** is missing from the left sidebar, go to the **Personal Left Sidebar Settings** section of **Profile**, enable **Personal Center** and **Wallet Management**, and save your changes.
+</Callout>
+
+## Wallet Overview
+
+- Wallet – Overview
+
+![Wallet overview page](/assets/guide/feature-guide/personal-wallet.png)
+
+Balance statistics appear at the top. **Add Funds** and **Subscription Plans** appear in the middle, side by side on wide screens. The **Referral Program** appears at the bottom. From this page, you can do the following.
+
+- [Add funds online](#add-funds-online)
+- [Use a redemption code](#redemption-codes)
+- [View order history](#view-order-history)
+- [Purchase a subscription plan](#subscription-plans)
+- [Choose a billing preference](#choose-a-billing-preference)
+- [Transfer referral rewards](#transfer-referral-rewards)
+
+<Callout type="info" title="Tip">
+If your balance does not increase after payment, a redemption fails, or a subscription does not become active, see [Frequently Asked Questions](#frequently-asked-questions).
+</Callout>
+
+**Fields**
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and Limits | Notes |
+| --- | --- | --- | --- |
+| Current Balance | The account's remaining wallet quota, which can be used for model requests and subscription purchases. | The system calculates this value, and it cannot be edited directly. Online top-ups, redemption codes, referral reward transfers, and daily check-ins increase the balance. Model requests and subscription purchases paid from the balance decrease it. | The label “Remaining Quota” appears below. This value excludes subscription quota and referral rewards that have yet to be transferred. |
+| Total Usage | The total quota the account has consumed. | The system calculates this value automatically, and it cannot be edited. | The label “Total Quota Consumed” appears below. |
+| API Requests | The total number of requests the account has made. | The system calculates this value automatically, and it cannot be edited. | The label “Total Requests” appears below. |
+</div>
+
+## Add Funds Online
+
+- Wallet – Confirm Payment
+
+![Wallet payment confirmation page](/assets/guide/feature-guide/personal-wallet-add-funds-payment.png)
+
+**Steps**
+
+1. Under **Add Funds**, select a preset **Amount** or enter a **Custom Amount**.
+2. Under **Payment Method**, select the method you want to use.
+3. In the **Confirm Payment** dialog, review **Top-up Amount**, **You Pay**, and **Payment Method**, then click **Confirm Payment**.
+4. Complete the payment on the payment page that opens.
+5. Return to the site, click **Order History** in the upper-right corner of **Add Funds**, and verify that the order status is **Success**.
+
+**Steps for paying with Creem**
+
+1. In the **Creem Payment** section, select the product you want to purchase.
+2. In the **Confirm Creem Purchase** dialog, review the product, price, and quota, then click the confirmation button.
+3. Complete the payment on the payment page that opens.
+
+<Callout type="info" title="Tip">
+
+- The payment page usually opens in a new tab. If your browser blocks the pop-up, allow pop-ups for this site and try again. Waffo Pancake redirects you in the current tab.
+- After payment, the page you return to depends on the payment method. You may be taken to the Wallet or Usage Logs page.
+- Your balance increases once the payment provider confirms the payment, which may take some time. The page does not refresh automatically. Refresh it later or check **Order History**.
+- Too many attempts in a short period can temporarily limit further attempts. Try again later.
+</Callout>
+
+<Callout type="warn" title="Caution">
+If your balance still has not increased after an extended period, do not pay again. Keep the order number, proof of payment, and payment time, and contact the administrator to verify the payment.
+</Callout>
+
+**Payment methods**
+
+Only payment methods configured by the administrator are displayed.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Payment Method | Location | When Displayed | Amount | Payment Page |
+| --- | --- | --- | --- | --- |
+| EPay methods such as Alipay and WeChat Pay | **Payment Method** | Appears only if the administrator has configured EPay. The administrator sets the names and icons. | Uses **Amount** or **Custom Amount**. Each method can have its own minimum. Below that minimum, the button is disabled and displays “Minimum: …”. | New tab |
+| Stripe | **Payment Method** | Appears only if the administrator has configured Stripe. | Same as EPay methods, with a maximum of 10000 per transaction. | New tab |
+| Waffo Pancake | **Payment Method** | Appears only if the administrator has configured Waffo Pancake. | Same as EPay methods. | Redirects in the current tab |
+| Waffo Payment | Separate **Waffo Payment** section in **Add Funds** | Appears only if the administrator has configured Waffo. The administrator configures the buttons. | Uses **Amount** or **Custom Amount**. The minimum is set separately. | Opens in a new tab. After payment, returns to Wallet and opens the **Billing History** dialog. |
+| Creem Payment | Separate **Creem Payment** section in **Add Funds** | Appears only if the administrator has configured Creem products. | Purchases are based on the selected product. **Amount**, **Custom Amount**, and discounts do not apply. The product card shows the name, “Quota: …”, and the price. | Opens in a new tab after you confirm in the **Confirm Creem Purchase** dialog. |
+</div>
+
+**Confirm Payment dialog**
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Notes |
+| --- | --- | --- |
+| Top-up Amount | The quota credited by this top-up. | Displayed using the site's currency format. |
+| You Pay | The amount you actually pay. | Calculated using the site's pricing and displayed without a currency symbol. If a discount applies, the original price is struck through and a **You Save** line appears. |
+| Payment Method | The selected payment method. | — |
+</div>
+
+**Top-up settings**
+
+The following settings appear in the **Add Funds** card in the order shown.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Setting | Definition | Requirements and Limits | Default |
+| --- | --- | --- | --- |
+| Amount | Preset top-up amounts. | Click an amount to select it. Amounts use the site's currency format. “Pay …” appears below each button. If a discount applies, the upper-right corner displays “Save …%” and the amount saved. A discount applies only if the amount exactly matches an amount for which the administrator has configured a discount. “Save …%” appears only on preset amount buttons. “Pay …” is an estimate. The actual amount due is shown under **You Pay** in the **Confirm Payment** dialog. | Set by the administrator. The defaults are 10, 20, 50, 100, 200, and 500. |
+| Custom Amount | A top-up amount you enter yourself. | Enter a whole number. Any fractional part is ignored. The amount must be at least the value shown in the “Minimum …” placeholder. **Amount Due:** on the right shows the amount payable based on the site's pricing. | The site's minimum top-up amount |
+| Payment Method | The payment method for this top-up. | Clicking a method opens the **Confirm Payment** dialog. If the current amount is below the method's minimum, the button is disabled and displays “Minimum: …”. Hover over it to see “Minimum top-up amount: …”. | — |
+</div>
+
+## Redemption Codes
+
+Use the **Have a redemption code?** section at the bottom of the **Add Funds** card to redeem codes issued by the administrator. The button is labeled **Redeem Quota**.
+
+**Steps**
+
+1. Paste the code into **Enter your redemption code**.
+2. Click **Redeem Quota**.
+3. When “Redemption successful! Added: …” appears, check the added quota under **Current Balance**.
+
+<Callout type="info" title="Tip">
+
+- Paste the entire code without leading or trailing spaces or line breaks. After you click **Redeem Quota**, redemption may take a few seconds.
+- Each redemption code can be redeemed successfully only once. Invalid, used, expired, and disabled codes all display “Redemption failed. Please try again later.” For troubleshooting, see [Frequently Asked Questions](#frequently-asked-questions).
+- If the administrator has configured a URL for obtaining codes, “Need a redemption code? Get one here” appears below the input field. The link opens in a new tab.
+- Successful redemptions create a **Top-up** entry in the usage logs and are excluded from **Billing History**. See <a href="/en/docs/guide/feature-guide/user/log" target="_blank" rel="noopener noreferrer">Usage Logs</a>.
+</Callout>
+
+## View Order History
+
+- Wallet – Billing History
+
+![Wallet billing history page](/assets/guide/feature-guide/personal-wallet-add-funds-order-history.png)
+
+**Steps**
+
+1. Click **Order History** in the upper-right corner of **Add Funds** to open the **Billing History** dialog.
+2. Enter an order number in **Search by order number...**, or browse through the pages.
+3. If you need to contact the administrator to verify an order, click the copy button to the right of the order number.
+
+<Callout type="info" title="Tip">
+
+- Regular users can view only orders created for their own account in the past 30 days. Search matches order numbers only. Administrators can view orders for all users without a time limit. Each order also displays “User ID: …” in the administrator view.
+- The list includes online top-up orders and subscriptions purchased through third-party payment providers. It excludes subscriptions paid from the wallet balance, code redemptions, and referral reward transfers.
+</Callout>
+
+**Fields**
+
+Each order appears as a card in the dialog. The table follows the order of the fields from top to bottom and left to right.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and Limits | Notes |
+| --- | --- | --- | --- |
+| Order Number | The order's identifier. | The system generates it when the order is placed, and it cannot be edited. | A copy button appears to the right. The administrator view also displays “User ID: …”. |
+| Created At | The time the order was placed. | The system records it automatically. | — |
+| Status | The order's current processing status. | The system updates it based on notifications from the payment provider. | Displayed in the upper-right corner of the card. See [Order Status](#order-status). |
+| Payment Method | The payment method selected when placing the order. | — | Alipay, WeChat Pay, Stripe, and Waffo appear by name. Other methods appear as identifiers such as `creem` or `waffo_pancake`. |
+| Amount | The quota credited by the order. | — | Uses the site's currency format. Subscription orders paid through third-party payment providers show $0. |
+| Paid | The amount actually paid for the order. | — | Displayed in red without a currency symbol. |
+</div>
+
+## Subscription Plans
+
+- Wallet – Purchase a Subscription Plan
+
+![Wallet subscription purchase page](/assets/guide/feature-guide/personal-wallet-subscription-plans-subscribe-now.png)
+
+The **Subscription Plans** card lists the plans published by the administrator. Purchasing a plan grants subscription quota. **My Subscriptions** above the card shows the subscriptions you have purchased. The card is hidden if the administrator has published no plans and the account has no subscription history.
+
+**Pay with your balance**
+
+1. Click **Subscribe Now** at the bottom of a plan card to open the **Purchase Subscription Plan** dialog.
+2. Review the plan name, validity period, plan quota, and **Amount Due**.
+3. Verify that **Required** is no higher than **Available**, then click **Pay with Balance**.
+
+**Pay with another payment method**
+
+1. Click **Subscribe Now** at the bottom of a plan card to open the **Purchase Subscription Plan** dialog.
+2. Under **Select Payment Method**, click **Stripe**, **Creem**, or **Waffo Pancake**. To pay with EPay, select a payment method from the drop-down list, then click **Pay**.
+3. Complete the payment on the payment page that opens.
+4. Return to **Wallet**, click the refresh icon to the right of **My Subscriptions**, and verify that the new subscription has an **Active** status.
+
+**View subscriptions**
+
+1. Under **My Subscriptions** above the **Subscription Plans** card, check each subscription's status, remaining days, and quota.
+2. Click the refresh icon to the right of **My Subscriptions** to update the list.
+
+<Callout type="info" title="Tip">
+
+- Paying with your balance creates the subscription immediately, deducts the quota shown under **Required** from **Current Balance**, and creates a **Top-up** entry in the usage logs.
+- With other payment methods, the subscription is created after the payment provider confirms the payment. The order appears in **Billing History**.
+- **Pay with Balance** is disabled if your balance is insufficient (“Insufficient Balance”), the plan does not allow balance payments (“This plan cannot be purchased with your balance”), or you have reached the purchase limit (“Purchase limit reached (…)”).
+- **Select Payment Method** shows only the payment methods the administrator has configured for the plan. If none are available, the section is hidden and you can pay only with your balance.
+</Callout>
+
+<Callout type="warn" title="Caution">
+
+- Subscriptions do not renew automatically when they expire. Purchase the plan again to continue using it.
+- For plans purchased through Stripe, Stripe continues to charge you at each billing interval until the subscription is canceled. These charges do not create or extend a subscription in RealmAI API. The subscription expires at the end of the plan's validity period. Contact the administrator to stop future charges.
+</Callout>
+
+<Callout type="info" title="Tip">
+
+- If the plan has an **Upgrade Group**, the account switches to that Group as soon as the purchase succeeds.
+- When a subscription expires or the administrator invalidates it, the account stays in its current Group if it has another active subscription with an Upgrade Group. Otherwise, the account switches to the plan's Downgrade Group if one is configured. If none is configured, the account returns to its pre-purchase Group only if it is still in the Upgrade Group.
+- Status and Group changes may take about one minute after expiration.
+</Callout>
+
+**Plan cards**
+
+Fields appear on plan cards in the order shown below. Unconfigured fields are hidden.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and Limits | Notes |
+| --- | --- | --- | --- |
+| Title and Subtitle | The plan's name and description. | Set by the administrator. | If no title is set, “Subscription Plan” is displayed. |
+| Recommended | A badge for the first plan in the list. | Appears on the first plan card when there are two or more plans. | Indicates the plan's position in the list only. |
+| Price | The cost to purchase the plan. | Set by the administrator. | Displayed in US dollars with two decimal places, regardless of the site's currency format. |
+| Validity Period | How long the subscription remains valid from the date of purchase. | Set by the administrator. | Example display “Validity Period: 1 month”. |
+| Quota Reset | How often the subscription's used quota is reset to zero. | Appears only if a reset interval is configured. | Daily, weekly, monthly, or custom. Daily, weekly, and monthly resets occur at midnight server time on the next day, the next Monday, and the first day of the next month, respectively. |
+| Total Quota | The maximum quota available under the subscription. | If a quota reset is configured, the quota is recalculated each period. | “Unlimited” means the subscription has no total quota cap. Model requests remain subject to model, Group, and billing rules. |
+| Purchase Limit | The number of times each account can purchase the plan. | Appears only if a purchase limit is configured. Expired and canceled subscriptions count toward the limit. | Once you reach the limit, the button changes to **Limit Reached**. Hover over it to see “Purchase limit reached (…)”. |
+| Upgrade Group | The Group the account switches to after purchase. | Appears only if configured. | See the tip above on subscriptions and Groups. |
+</div>
+
+**Purchase Subscription Plan dialog**
+
+The table follows the order of the items in the dialog from top to bottom.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Item | Description |
+| --- | --- |
+| Plan Name, Validity Period, Reset Interval, Plan Quota, Upgrade Group | Details of the selected plan. If no reset interval or Upgrade Group is configured, the corresponding row is hidden. If the plan quota is 0, “Unlimited” is displayed. |
+| Amount Due | The price of the plan. |
+| Required, Available | **Required** is the quota deducted when you pay with your balance. **Available** is your **Current Balance**. Both use the site's currency format. |
+| Pay with Balance | Deducts the quota shown under **Required** from **Current Balance** and creates the subscription immediately. |
+| Select Payment Method | The **Stripe**, **Creem**, and **Waffo Pancake** buttons appear only when the administrator has configured the corresponding methods for the plan. For EPay, select a method from the drop-down list, then click **Pay**. |
+</div>
+
+**My Subscriptions**
+
+“... Active” or “None Active” appears next to the **My Subscriptions** heading. If you have expired or canceled subscriptions, “… Expired” also appears. This count includes canceled subscriptions. Each subscription displays the following information.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and Limits | Notes |
+| --- | --- | --- | --- |
+| Subscription Title | The plan name and subscription number, such as “vip · Subscription #3”. | Generated by the system. | If the plan has been disabled, only “Subscription #…” appears. |
+| Status | The subscription's current status. | The system updates it based on the validity period and administrator actions. | Possible values are **Active**, **Expired**, and **Canceled**. See [Subscription Status](#subscription-status). |
+| Remaining Days, End Time | The number of days remaining and when the subscription expires. | Calculated from the validity period. | Active subscriptions show “… days remaining” and “Until …”. Expired subscriptions show “Expired on …”, and canceled subscriptions show “Invalidated on …”. |
+| Next Reset | The next time used quota will be reset to zero. | Appears only for active subscriptions with a quota reset configured. | — |
+| Total Quota | Subscription quota usage. | Calculated by the system. | Displays “Total Quota: used/total · … remaining”. Hover to see the raw quota. If there is a quota cap, a progress bar and “…% used” also appear. |
+</div>
+
+## Choose a Billing Preference
+
+- Wallet – Choose a Billing Preference
+
+![Wallet billing preference selection page](/assets/guide/feature-guide/personal-wallet-subscription-plans-select-subscription-billing-strategy.png)
+
+**Steps**
+
+1. Click the billing preference drop-down to the right of **My Subscriptions**.
+2. Select **Subscription First**, **Wallet First**, **Subscription Only**, or **Wallet Only**.
+
+<Callout type="info" title="Tip">
+
+- Your selection is saved immediately without confirmation. It applies to all subsequent requests regardless of which plan you have.
+- When you have no active subscriptions, **Subscription First** and **Subscription Only** are disabled and labeled “(None Active)”. If either is your saved preference, the card explains that you have no active subscriptions and that requests will automatically use the wallet or be rejected, depending on your preference.
+- A plan can specify whether to allow charges to the wallet balance after the subscription quota is exhausted. This setting is hidden on the Wallet page.
+</Callout>
+
+**Billing options**
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Option | Billing Rule | Notes |
+| --- | --- | --- |
+| Subscription First | If you have an active subscription, requests use subscription quota first. If that quota is insufficient, the request uses the wallet balance only if every active subscription's plan allows it. Otherwise, the request fails. If you have no active subscriptions, requests use the wallet balance. | Default option. Disabled when there are no active subscriptions. |
+| Wallet First | Requests use the wallet balance first. If the balance is insufficient, they use subscription quota. | — |
+| Subscription Only | Requests use subscription quota only. A request fails if there is no active subscription or the quota is insufficient. | Disabled when there are no active subscriptions. |
+| Wallet Only | Requests use the wallet balance only. A request fails if the balance is insufficient. | — |
+</div>
+
+## Transfer Referral Rewards
+
+- Wallet – Transfer Rewards
+
+![Wallet reward transfer page](/assets/guide/feature-guide/personal-wallet-referral-program-transfer-to-balance.png)
+
+The **Referral Program** at the bottom of the page shows your referral link and rewards. Rewards earned by the referrer appear under **Pending** and become usable after they are transferred to the wallet balance.
+
+**Invite someone**
+
+1. Click the copy button to the right of the referral link in **Referral Program**.
+2. Send the link to the person you want to invite so they can use it to open the registration page and sign up.
+
+**Transfer rewards**
+
+1. Click **Transfer to Balance** in **Referral Program**.
+2. In the **Transfer Rewards** dialog, enter the amount you want to transfer in **Transfer Amount**.
+3. Click **Transfer**.
+
+<Callout type="info" title="Tip">
+
+- Referral rewards are issued only if the administrator sets a reward quota. By default, no rewards are issued. See <a href="/en/docs/guide/feature-guide/system-settings/settings-billing#quota-settings" target="_blank" rel="noopener noreferrer">Billing and Payment Configuration</a>.
+- After an invitee opens the registration page using the referral link, signing up with a username and password or a third-party account counts as a referral. Accounts created through WeChat login are excluded. Any reward for the invitee is credited directly to their balance.
+- **Transfer to Balance** appears only when **Pending** is greater than 0. Each transfer must be at least 1 quota unit, shown in the dialog as “Minimum: …” (for example, $1), and cannot exceed **Available Rewards**. If **Pending** is below the minimum, **Transfer** is disabled until enough rewards accumulate.
+- Transferred quota goes directly to **Current Balance**. It can only be used on the site, and withdrawals are unavailable.
+</Callout>
+
+**Fields**
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and Limits | Notes |
+| --- | --- | --- | --- |
+| Pending | Referral rewards that have yet to be transferred to your balance. | Increases when an invitee signs up and decreases when rewards are transferred. | Shares its label with the **Pending** order status, which refers to payment confirmation. |
+| Total Earnings | The total referral rewards earned. | Calculated automatically by the system. | — |
+| Referrals | The number of people who signed up through your referral link. | Calculated automatically by the system. | — |
+| Referral Link | The registration link unique to this account. | Generated by the system and cannot be edited. | A copy button appears to the right. |
+</div>
+
+**Transfer settings**
+
+The **Transfer Rewards** dialog contains the following setting.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Setting | Definition | Requirements and Limits | Default |
+| --- | --- | --- | --- |
+| Transfer Amount | The amount to transfer to the wallet balance. | Must be at least 1 quota unit and must not exceed **Available Rewards** at the top of the dialog. Otherwise, **Transfer** is disabled. If submission fails, the dialog displays “The minimum transfer amount is …!” or “Insufficient referral quota!” | 1 quota unit |
+</div>
+
+## Actions
+
+### Page Buttons and Filters
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Action | Location | Description |
+| --- | --- | --- |
+| Order History | Upper-right corner of **Add Funds** | Opens the **Billing History** dialog. See [View Order History](#view-order-history). |
+| Amount, Custom Amount | **Add Funds** card | Select or enter a top-up amount. See [Add Funds Online](#add-funds-online). |
+| Payment Method | **Payment Method** under **Add Funds** | Opens the **Confirm Payment** dialog. See [Add Funds Online](#add-funds-online). |
+| Waffo Payment, Creem Payment | Separate sections under **Add Funds** | Appear only if configured by the administrator. See [Add Funds Online](#add-funds-online). |
+| Redeem Quota | Bottom of **Add Funds** | Redeems the code in the input field. See [Redemption Codes](#redemption-codes). |
+| Need a redemption code? Get one here | Below the redemption code field | Appears only if the administrator has configured a URL. The link opens in a new tab. |
+| Billing Preference | Drop-down to the right of **My Subscriptions** | See [Choose a Billing Preference](#choose-a-billing-preference). |
+| Refresh | Refresh icon to the right of **My Subscriptions** | Reloads the subscription list. |
+| Subscribe Now | Bottom of a plan card | Opens the **Purchase Subscription Plan** dialog. Once the purchase limit is reached, the button displays **Limit Reached** and is disabled. See [Subscription Plans](#subscription-plans). |
+| Copy Referral Link | Copy icon to the right of the link in **Referral Program** | Copies the referral link. |
+| Transfer to Balance | **Referral Program** card | Opens the **Transfer Rewards** dialog. See [Transfer Referral Rewards](#transfer-referral-rewards). |
+| Search by order number... | Top of the **Billing History** dialog | Searches by order number. Entering a value automatically refreshes the list and returns it to page 1. |
+| Items per Page | Top of the **Billing History** dialog | Defaults to 10 items per page. Options are 10, 20, 50, and 100. |
+| Pagination | Bottom of the **Billing History** dialog | “Showing …–… of …” appears on the left. |
+</div>
+
+### Row Actions
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Action | Location | Description |
+| --- | --- | --- |
+| Copy Order Number | Copy icon to the right of the order number in **Billing History** | Copies the order number. |
+| Complete Order (administrators only) | Bottom of a **Pending** order in **Billing History** | In the **Complete Order** dialog, confirm the prompt “Are you sure you want to complete this order manually? The user will receive the corresponding quota.” This marks the order as **Success** and credits the user with the quota. The action appears only for **Pending** orders. |
+</div>
+
+## Statuses
+
+### Order Status
+
+The order status appears in the upper-right corner of each order in the **Billing History** dialog.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Status | Meaning | Notes |
+| --- | --- | --- |
+| Pending | The order has been created and is awaiting payment confirmation from the payment provider. | Yellow. Unpaid orders, incomplete payments, and failed payments also show **Pending**. If you have paid and the order remains **Pending** for an extended period, keep the order number and contact the administrator. |
+| Success | The order has been paid and the quota has been credited. | Green. |
+| Expired | The payment page has expired, and the order will not be credited. | Red. Currently, only Stripe orders can enter this state. Place a new order if you still need to add funds. |
+</div>
+
+### Subscription Status
+
+Each subscription in “My Subscriptions” has one of the following statuses.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Status | Meaning | Notes |
+| --- | --- | --- |
+| Active | The subscription is within its validity period and its quota is available. | Shown in green, with the days remaining, end time, next reset, and quota. |
+| Expired | The subscription has passed its end time. | Shown in gray as “Expired on …”. The subscription quota is no longer available. Purchase a new subscription to continue using subscription quota. |
+| Canceled | An administrator voided the subscription. | Shown in gray as “Voided on …”. The Wallet page has no option to cancel a subscription. |
+</div>
+
+## Frequently Asked Questions
+
+<Accordions type="multiple" className="[&_h3]:font-semibold [&_h3[data-state=open]]:bg-fd-muted [&_[role=region]>div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=region]>div]:ps-9 [&_[role=region]>div]:text-sm [&_[role=region]>div]:leading-6 [&_[role=region]>div]:text-fd-muted-foreground [&_[role=region]_strong]:text-fd-foreground [&_[role=region]_p]:my-2 [&_[role=region]_ol]:my-1 [&_[role=region]_ul]:my-1 [&_[role=region]_li]:my-0.5 [&_[role=region]_table]:table-fixed [&_[role=region]_th:nth-child(1)]:w-[40%] [&_[role=region]_th:nth-child(2)]:w-[30%]">
+
+<Accordion title="Balance does not increase after payment">
+**Explanation**
+
+Your balance increases and the order status changes to “Success” once the payment platform notifies the site that the payment succeeded.
+
+**Possible causes**
+
+- The notification from the payment platform has not arrived or has been delayed.
+- The payment was incomplete or failed, and the order still shows “Pending Confirmation”.
+- The site's payment configuration is incorrect, so the notification cannot reach the site.
+
+**What to do**
+
+1. Do not pay again.
+2. Refresh the page after a short wait, then click “Order History” to check the order status.
+3. If the order remains “Pending Confirmation” for an extended period, copy the order number and send it to the administrator along with your proof of payment and the time of payment.
+</Accordion>
+
+<Accordion title="Selecting a payment method shows “Payment request failed” or does not open the payment page">
+**Explanation**
+
+Use the exact message to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “Payment request failed” | The network connection was interrupted, a server error occurred, or the browser blocked the new tab. | Allow pop-ups from this site and try again. If the problem persists, contact the administrator. |
+| “Payment information has not been configured by administrator” | This payment method is not fully configured. | Use another payment method or contact the administrator. |
+| “Payment method does not exist” | The administrator removed the selected payment method, or it is unavailable for this operation. | Refresh the page and select a payment method again. |
+| “Failed to start payment”<br/>“Failed to create order” | An error occurred on the payment platform or server. | Try again later. If the problem persists, contact the administrator. |
+</Accordion>
+
+<Accordion title="A payment method is grayed out or shows “Top-up amount cannot be less than …”">
+**Explanation**
+
+Use the exact message to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| The payment method button is grayed out, with “Minimum: …” displayed below it | The current amount is below the minimum for this payment method. | Increase the amount and select the payment method again. |
+| “Top-up amount cannot be less than …” | The amount is below the minimum top-up amount. | Increase the amount. |
+| “Top-up amount cannot exceed …” | The amount exceeds the per-transaction limit, which is 10,000 for Stripe, for example. | Reduce the amount and split the top-up into multiple transactions. |
+| “Payment amount is too low” | The amount due after conversion is below 0.01. | Increase the amount. |
+</Accordion>
+
+<Accordion title="“Add Funds” shows “Online topup is not enabled…” or “No payment methods available…”">
+**Explanation**
+
+Use the exact message to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “Online topup is not enabled. Please use redemption code or contact administrator.” | The administrator has not configured an online payment method or has yet to confirm the payment compliance terms. | Use a redemption code or contact the administrator. |
+| “No payment methods available. Please contact administrator.” | Online top-ups are enabled, but no payment methods are available. | Contact the administrator. If you have a redemption code, you can redeem it in the meantime. |
+</Accordion>
+
+<Accordion title="Redeeming a code shows “Redemption failed, please try again later”">
+**Exact message**
+
+“Redemption failed, please try again later”
+
+**Possible causes**
+
+- The redemption code does not exist, has already been used, has expired, or has been disabled. The same message appears in all four cases.
+- The pasted code contains spaces or line breaks.
+
+**What to do**
+
+1. Copy the full redemption code again. Make sure it has no leading or trailing spaces or line breaks, then try again.
+2. If redemption still fails, ask the administrator who issued the code to check its status. Avoid repeated attempts, as too many attempts can temporarily restrict access to redemption.
+</Accordion>
+
+<Accordion title="Redeeming a code shows “Top-up is processing, please try again later”">
+**Exact message**
+
+“Top-up is processing, please try again later”
+
+**Possible cause**
+
+The account's previous redemption is still being processed.
+
+**What to do**
+
+1. Wait a few seconds and check whether “Current Balance” has increased.
+2. If the balance has not increased, click “Redeem Quota” once more. Avoid clicking it repeatedly.
+</Accordion>
+
+<Accordion title="Redemption codes or referral reward transfers are unavailable and the message asks the administrator to confirm the compliance terms">
+**Explanation**
+
+Online top-ups, redemption codes, subscription plans, and referral rewards are unavailable until the administrator confirms the payment compliance terms. The interface shows the following messages.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “Redemption codes are disabled until the administrator confirms compliance terms.” | The administrator has yet to confirm the payment compliance terms. | Contact the administrator. |
+| “Referral reward transfer is disabled until the administrator confirms compliance terms.” | Same as above. | Contact the administrator. |
+| “Payment, redemption, subscription, and invitation reward features are disabled. The administrator must confirm compliance terms before enabling them.” | Same as above. | Contact the administrator. |
+</Accordion>
+
+<Accordion title="“Pay with Balance” or “Subscribe Now” is disabled">
+**Explanation**
+
+Check the message in the dialog or on the button to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “Insufficient balance” | The “Available” amount is below the “Required” amount. | Top up your balance, redeem a code, or use another payment method. |
+| “This plan does not allow balance redemption” | This plan does not accept payment from your balance. | Use another payment method in “Select Payment Method”. |
+| “Purchase limit reached (…)”<br/>“Subscribe Now” shows “Limit Reached” | You have reached the purchase limit for this plan. Expired and canceled subscriptions count toward the limit. | You cannot purchase this plan again. Choose another plan or contact the administrator. |
+</Accordion>
+
+<Accordion title="Purchasing a subscription shows “StripePriceId is not configured for this plan” or another error">
+**Explanation**
+
+Use the exact message to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “StripePriceId is not configured for this plan”<br/>“CreemProductId is not configured for this plan” | The payment method is not fully configured for this plan. | Use another payment method or contact the administrator. |
+| “Subscription plan is not enabled” | The administrator has disabled the plan. | Refresh the page and select another plan. |
+| “Plan amount is too low” | The plan price is below EPay's minimum payment amount. | Use another payment method or contact the administrator. |
+| “Purchase limit for this plan has been reached” | You have reached the purchase limit. | You cannot purchase this plan again. |
+| Selecting “Waffo Pancake” from the drop-down list shows “Payment method does not exist” | The drop-down list is for EPay payment methods. Waffo Pancake payments use the separate “Waffo Pancake” button in the dialog. | Click “Waffo Pancake” in the dialog. If the button is unavailable, select another payment method from the drop-down list. |
+</Accordion>
+
+<Accordion title="Your group does not change after purchasing a subscription or revert after it expires">
+**Possible causes**
+
+- The plan has no “Upgrade Group” configured, or your account was already in that group before the purchase.
+- If you used another payment method, the payment platform may still be waiting to confirm the payment, so the subscription has yet to be created.
+- After the subscription expires, your account still has another active subscription with an upgrade group. Alternatively, the plan has no downgrade group and your account's group has been changed.
+- Processing a subscription expiration takes about one minute.
+
+**What to do**
+
+1. Check the subscription status in “My Subscriptions”.
+2. Wait a few minutes, then refresh the page.
+3. If the group still differs from what you expect, contact the administrator.
+</Accordion>
+
+<Accordion title="API requests fail after the subscription quota runs out">
+**Explanation**
+
+When your billing preference is set to “Subscription Only” and you have no active subscription, “My Subscriptions” displays “Preference saved as …, but no active subscription. Requests will be rejected.” This message does not appear if the subscription is still active but has insufficient quota.
+
+**Possible causes**
+
+- Your billing preference is set to “Subscription Only”, and the subscription has expired or its quota has run out.
+- Your billing preference is set to “Subscription First”, but one of your active subscription plans does not allow requests to use the wallet balance once the subscription quota runs out.
+
+**What to do**
+
+1. Change your billing preference to “Wallet First” or “Wallet Only”.
+2. Purchase a new subscription plan if you want to continue using subscription quota.
+</Accordion>
+
+<Accordion title="Stripe continues to charge you after the plan you purchased expires">
+**Explanation**
+
+Stripe automatically charges you at each renewal until the subscription is canceled. Renewal charges do not create or extend a subscription in RealmAI API.
+
+**What to do**
+
+1. Keep a record of the charges and contact the administrator to stop future charges and confirm how existing charges will be handled.
+</Accordion>
+
+<Accordion title="Referral rewards are unavailable or “Transfer” is disabled">
+**Explanation**
+
+Use the behavior you see or the exact message to identify the cause.
+
+| Message | Possible cause | What to do |
+| --- | --- | --- |
+| “Pending Confirmation” shows an amount, but API requests report insufficient quota | You must transfer referral rewards to your balance before you can use them. | Click “Transfer to Balance”. |
+| “Transfer” is grayed out, with “Minimum: …” displayed below the input field | “Available Rewards” is less than one unit of quota, or the “Transfer Amount” is out of range. | Adjust the “Transfer Amount”. If the reward balance is too low, wait until more rewards accumulate. |
+| “Minimum transfer quota is …!” | The transfer amount is below one unit of quota. | Increase the “Transfer Amount”. |
+| “Invitation quota is insufficient!” | The transfer amount exceeds the amount shown under “Pending Confirmation”. | Decrease the “Transfer Amount”. |
+</Accordion>
+
+<Accordion title="No reward is credited after an invited user signs up">
+**Possible causes**
+
+- The administrator has not configured a referral reward amount or has yet to confirm the payment compliance terms. By default, the site does not issue referral rewards.
+- The invited user did not open the registration page through the referral link, or they created their account by signing in with WeChat.
+- The invited user already had an account before signing up.
+- The referrer's reward appears under “Pending Confirmation” and has yet to be transferred to their balance.
+
+**What to do**
+
+1. In “Referral Program”, check the “Invitations” count and the amount under “Pending Confirmation”.
+2. If the “Invitations” count has not increased, ask the administrator to check the referral reward settings.
+</Accordion>
+
+<Accordion title="A record is missing from “Billing History”">
+**Possible causes**
+
+- Regular users can only view orders created in the last 30 days.
+- Subscription purchases made with your balance, code redemptions, and referral reward transfers do not create orders.
+- Search matches only order numbers.
+
+**What to do**
+
+1. Clear the search field and browse the results page by page.
+2. To find code redemptions and subscription purchases made with your balance, select “Top-up” as the record type in <a href="/en/docs/guide/feature-guide/user/log" target="_blank" rel="noopener noreferrer">Usage Logs</a>.
+3. Refer to “My Subscriptions” for your subscription details.
+</Accordion>
+
+</Accordions>
+
+## Related Documentation
+
+- <a href="/en/docs/guide/feature-guide/user/log" target="_blank" rel="noopener noreferrer">Usage Logs</a> shows quota changes from top-ups, redemptions, subscription purchases, and check-ins, as well as the charge for each API request.
+- <a href="/en/docs/guide/feature-guide/user/token" target="_blank" rel="noopener noreferrer">API Keys</a> explains how to create keys to call models using your account quota.
+- <a href="/en/docs/guide/feature-guide/user/personal-setting" target="_blank" rel="noopener noreferrer">Profile</a> explains how to earn quota through daily check-ins and set up low-balance alerts.
+- <a href="/en/docs/guide/feature-guide/user/pricing" target="_blank" rel="noopener noreferrer">Model Gallery and Leaderboard</a> lists available models and their prices.

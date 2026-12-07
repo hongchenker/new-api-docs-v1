@@ -11,15 +11,15 @@ description: AstrBot Configuration Tutorial — Integrating the open-source Agen
 - Official Documentation: [https://docs.astrbot.app](https://docs.astrbot.app)
 - Project Homepage: [https://github.com/astrbotdevs/astrbot](https://github.com/astrbotdevs/astrbot)
 
-## NewAPI Integration Method
+## RealmAI API Integration Method
 
-AstrBot supports integrating NewAPI as a model provider, allowing users to access and utilize various AI model services through NewAPI.
+AstrBot supports integrating RealmAI API as a model provider, allowing users to access and utilize various AI model services through RealmAI API.
 
 ### Configuration Steps
 
-#### Obtain NewAPI API Key
+#### Obtain RealmAI API Key
 
-After registering and logging into NewAPI, click 'Console' in the top navigation bar, then click 'Token Management', and then click the 'Add Token' button to create a RealmAI API Key. Select the appropriate permissions and click 'Create'.
+After registering and logging into RealmAI API, click 'Console' in the top navigation bar, then click 'Token Management', and then click the 'Add Token' button to create a RealmAI API Key. Select the appropriate permissions and click 'Create'.
 
 ![create-api-key](/assets/astrbot/image.png)
 
@@ -27,24 +27,24 @@ After successful creation, click the 'Copy Key' button to copy the generated API
 
 ![copy-api-key](/assets/astrbot/image-1.png)
 
-#### Configure NewAPI Service Provider in AstrBot
+#### Configure RealmAI API Service Provider in AstrBot
 
 Open the AstrBot administration panel, go to the 'Model Providers' page, then click the 'Add Model Provider' button.
 
-NewAPI perfectly supports OpenAI Chat Completion and Responses interfaces. Click 'OpenAI' to enter the OpenAI provider configuration page.
+RealmAI API perfectly supports OpenAI Chat Completion and Responses interfaces. Click 'OpenAI' to enter the OpenAI provider configuration page.
 
-In the pop-up dialog, set the API Base URL to the NewAPI interface address. Please use your own deployed RealmAI API, or ensure that the service provider has legitimate upstream authorization and compliance obligations for the RealmAI API service. If you have deployed NewAPI locally, fill in the local address, for example, `http://localhost:3000/v1`. Do not connect API addresses or keys from unknown sources to a production environment.
+In the pop-up dialog, set the API Base URL to the RealmAI API interface address. Please use your own deployed RealmAI API, or ensure that the service provider has legitimate upstream authorization and compliance obligations for the RealmAI API service. If you have deployed RealmAI API locally, fill in the local address, for example, `http://localhost:3000/v1`. Do not connect API addresses or keys from unknown sources to a production environment.
 
 Then, enter the API Key into the 'API Key' field and click the 'Save' button.
 
 ![astrbot-provider-config](/assets/astrbot/image-2.png)
 
-Then click 'Save' to complete the NewAPI provider configuration.
+Then click 'Save' to complete the RealmAI API provider configuration.
 
 #### Apply Service Provider
 
-Go to the 'Configuration File' page, find the 'Model' section, change the 'Default Chat Model' to the NewAPI provider you just created, and click the 'Save' button.
+Go to the 'Configuration File' page, find the 'Model' section, change the 'Default Chat Model' to the RealmAI API provider you just created, and click the 'Save' button.
 
 ![apply](/assets/astrbot/image-3.png)
 
-At this point, you have successfully configured NewAPI as AstrBot's model provider. Now, you can access and use various AI model services provided by NewAPI through AstrBot.
+At this point, you have successfully configured RealmAI API as AstrBot's model provider. Now, you can access and use various AI model services provided by RealmAI API through AstrBot.

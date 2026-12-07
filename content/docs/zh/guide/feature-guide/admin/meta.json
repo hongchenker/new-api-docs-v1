@@ -2,17 +2,14 @@
   "title": "管理员指南",
   "defaultOpen": false,
   "pages": [
+    "billing-expression",
     "channel",
+    "model",
     "user",
     "redemption",
-    "log",
     "subscription",
-    "model",
-    "group",
-    "system-setting",
-    "system-setting-advanced",
-    "custom-oauth",
-    "performance",
-    "docs-config"
+    "system-info",
+    "task-plugins",
+    "request-processing"
   ]
 }

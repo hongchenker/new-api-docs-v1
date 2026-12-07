@@ -1,65 +1,330 @@
 ---
-title: Personal Settings
-description: Manage account information, security settings, and third-party account bindings
+title: Personal Profile
+description: View account information and usage, configure notification methods and preferences, set the interface language, choose which pages appear in the left sidebar, and check in daily to earn quota.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 
-Manage account information, security settings, and third-party account bindings. After logging in, click your avatar in the top-right corner and select "Personal Settings", or visit `/console/personal` directly.
+- In the sidebar, go to “Personal” → “Personal Profile.”
+- View account information, configure notification methods and preferences, set the interface language, choose which pages appear in the left sidebar, and check in daily to earn quota.
+- Manage your password, account linking, two-step verification, Passkeys, login sessions, and access tokens on the <a href="/en/docs/guide/feature-guide/user/security" target="_blank" rel="noopener noreferrer">Security & Access</a> page.
 
-## Basic Information
+<Callout type="info" title="Tip">
 
-![Personal info page](/assets/guide/feature-guide/personal.png)
-
-In the basic information section you can:
-
-- **Change username**: Enter a new username and click "Save"
-- **Bind email**: Enter your email address, click "Send Code", enter the verification code, then click "Bind"
-- **Change password**: Enter your current password, new password, and confirm the new password, then click "Change Password"
-
-## Two-Factor Authentication (2FA)
-
-Enabling 2FA requires an additional dynamic code from an authenticator app at each login, effectively preventing unauthorized access.
-
-![2FA settings section](/assets/guide/feature-guide/2fa-section.png)
-
-Setup steps:
-
-1. Install an authenticator app on your phone (Google Authenticator or Microsoft Authenticator recommended)
-2. Find the "Two-Factor Authentication" section in Personal Settings and click "Enable 2FA"
-3. Scan the QR code shown on the page with your authenticator app — a 6-digit code will appear in the app
-
-![2FA QR code dialog](/assets/guide/feature-guide/2fa-qrcode.png)
-
-4. Enter the 6-digit code from the app into the verification field and click "Confirm Enable"
-5. The system displays a set of backup codes — save them immediately by taking a screenshot or writing them down
-
-<Callout type="warn">
-  Backup codes are only shown once and cannot be viewed again after closing the dialog. If you lose your backup codes and cannot use the authenticator, you will need to contact an admin to reset 2FA.
+- Your account display name appears in large text at the top of the page. If you haven’t set a display name, your username appears instead.
+- The site determines the quota unit.
+- “Daily Check-in” appears only when an administrator enables the check-in feature.
+- If “Personal Profile” is missing from the left sidebar, click your avatar in the upper-right corner and select “Personal Profile.”<br/>In “Left Sidebar Personal Settings,” turn on “Personal Center Section” and “Personal Settings,” then save. If these two toggles aren’t available, an administrator has hidden the page. Contact your administrator.
 </Callout>
 
-## Passkey Passwordless Login
+## Personal Profile Overview
 
-Passkey supports login via device fingerprint, face recognition, or hardware security keys — no password required.
+- Personal Profile – Overview
 
-![Passkey settings section](/assets/guide/feature-guide/passkey-section.png)
+![Personal Profile overview page](/assets/guide/feature-guide/personal-profile.png)
 
-Registration steps:
+The top of the page shows account information and usage. Below it are the “Settings,” “Language Preferences,” “Daily Check-in,” and “Left Sidebar Personal Settings” sections, where you can do the following.
 
-1. Scroll down in Personal Settings to find the "Passkey" section
-2. Click "Register Passkey"
-3. The browser shows a system verification prompt — complete fingerprint, face, or security key verification as prompted
-4. Once verified, Passkey registration is complete and can be used for future logins
+- [Configure notification and behavior preferences](#configure-notification-and-behavior-preferences)
+- [Set the interface language](#set-the-interface-language)
+- [Check in daily to earn quota](#check-in-daily-to-earn-quota)
+- [Choose which pages appear in the left sidebar](#choose-which-pages-appear-in-the-left-sidebar)
 
-## Third-Party Account Binding
+<Callout type="info" title="Tip">
+If you aren’t receiving notifications, can’t see Daily Check-in, or are missing a page from the sidebar, see the [FAQ](#faq).
+</Callout>
 
-Binding a GitHub, Discord, or other third-party account allows you to log in directly with that account without entering a password.
+**Field descriptions**
 
-![Third-party account binding section](/assets/guide/feature-guide/oauth-bind-section.png)
+The account information at the top of the page is read-only. The table lists the fields from top to bottom and left to right.
 
-Binding steps:
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and limitations | Notes |
+| --- | --- | --- | --- |
+| Display Name | The name shown to others for the account. | Read-only on this page. | Appears in large text at the top of the page. If no display name is set, the username appears. |
+| Role | The account’s role. | Set by an administrator. | Shows “User,” “Administrator,” or “Super Administrator.” |
+| User ID | The account’s numeric identifier. | Generated during registration and cannot be changed. | Click to copy. |
+| Username | The username used to sign in. | Read-only on this page. | Displayed as “@username.” |
+| Email | The email address linked to the account. | Link or change it under “Account Linking” on the “Security & Access” page. | Hidden if no email address is linked. |
+| Group | The account’s group, which determines the available models and billing ratios. | Set by an administrator. | Hidden if no group is assigned. |
+| Current Balance | The account’s remaining wallet quota. | Calculated by the system. It increases when you top up or redeem quota on the “Wallet” page or complete a daily check-in. | “Remaining Quota” appears below the balance. This label is hidden on narrow screens. |
+| Total Usage | The total quota the account has consumed. | Tracked automatically. | “Total Quota Consumed” appears below the value. |
+| API Requests | The total number of requests the account has made. | Tracked automatically. | “Total Requests” appears below the value. |
+</div>
 
-1. Scroll down in Personal Settings to find the "Third-Party Account Binding" section
-2. Click "Bind" next to the platform you want to connect
-3. The page redirects to that platform's authorization page — log in and click "Authorize"
-4. After authorization, you are redirected back and the binding status changes to "Bound"
+## Configure Notification and Behavior Preferences
+
+- Personal Profile – Notification Method
+
+![Personal Profile notification method page](/assets/guide/feature-guide/personal-profile-settings-notification-method.png)
+
+**Steps**
+
+1. Under “Notification Method” in the “Settings” section, select “Email,” “Webhook,” “Bark,” or “Gotify.”
+2. Fill in the fields displayed below the selected method.
+3. Under “Which Notifications to Receive,” turn “Low Balance Alert” on or off and enter a “Reminder Threshold (…)” as needed.
+4. Under “Preferences,” turn “Accept Unpriced Models” on or off as needed.
+5. Click “Save Settings.”
+
+<Callout type="info" title="Tip">
+
+- “Notification Method,” “Which Notifications to Receive,” and “Preferences” share the “Save Settings” button at the bottom. If a required field for the selected method is empty or invalid, the entire save fails, including any changes to other toggles.
+- Only the fields for the selected notification method are saved. If you switch methods and save, any values entered for other methods are cleared.
+- If an administrator disables low balance alerts for the site, regular users only see “No notifications are available to you right now” and “Preferences” in the “Settings” section.
+- The site server must be able to reach the notification address. The site’s security policy may block addresses pointing to a private network or localhost. The page does not show an error if delivery fails. If the same type of notification is triggered several times in a short period, some notifications may be skipped.
+</Callout>
+
+<Callout type="warn" title="Caution">
+Turning on “Accept Unpriced Models” lets you call models that an administrator hasn’t priced yet, which may result in unexpectedly high charges. This setting is off by default. We recommend leaving it off.
+</Callout>
+
+**Notification methods**
+
+The screenshots show the fields for “Email,” “Bark,” “Gotify,” and “Webhook,” in that order from top left to top right, then bottom left to bottom right.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Notification method | Fields | Requirements and limitations |
+| --- | --- | --- |
+| Email | Notification Email | Optional. The placeholder reads “Leave blank to use your account email.” If left blank, notifications go to the email address linked to the account. If no address is linked, no notifications are sent. An incorrectly formatted address triggers “Invalid email address.” |
+| Webhook | Webhook URL, Webhook Secret | “Webhook URL” is required and must be a valid URL such as `https://example.com/webhook`. An empty field triggers “Webhook URL cannot be empty.” An incorrectly formatted URL triggers “Invalid Webhook URL.” “Webhook Secret” is optional. If set, each notification includes a signature that the recipient can use to verify its origin. Notifications use JSON format. |
+| Bark | Bark Push URL | Required. The URL must start with http:// or https://. You can use the template variables `{{title}}` and `{{content}}`, which are replaced with the notification title and body when the notification is sent. An empty field triggers “Bark push URL cannot be empty.” An incorrectly formatted URL triggers “Invalid Bark push URL.” |
+| Gotify | Gotify Server URL, Gotify App Token, Message Priority | “Gotify Server URL” is required and must start with http:// or https://. An empty field triggers “Gotify server URL cannot be empty.” “Gotify App Token” is required. Create an app on the Gotify server and copy its token. An empty field triggers “Gotify token cannot be empty.” “Message Priority” ranges from 0 (lowest) to 10 (highest). Out-of-range values are saved as 5. Enter the priority you want notifications to use. The “Setup Instructions” below list three steps and link to the “Gotify Documentation.” |
+</div>
+
+**Configuration options**
+
+The “Settings” section has three parts, “Notification Method,” “Which Notifications to Receive,” and “Preferences.” The fields for each notification method are listed above. The following table lists the options in the order they appear on the page.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Option | Section | Definition | Requirements and limitations | Default |
+| --- | --- | --- | --- | --- |
+| Notification Method | Notification Method | How you receive notifications. | Select one of “Email,” “Webhook,” “Bark,” or “Gotify.” This option is hidden from regular users if an administrator disables low balance alerts for the site. | “Email” |
+| Low Balance Alert | Which Notifications to Receive | Whether to send an alert when the balance falls below the threshold. | Described as “Notify me once when my balance falls below the threshold.” The wallet balance and remaining subscription quota are checked separately. An alert is sent once when a charge takes the balance from above the threshold to below it. The balance must be topped up above the threshold before another alert can be sent. This option is hidden if an administrator disables low balance alerts for the site. | On |
+| Reminder Threshold (…) | Which Notifications to Receive | The balance at which a low balance alert is triggered. The unit in parentheses is the site’s quota unit, as in “Reminder Threshold (USD).” | Appears when “Low Balance Alert” is on. Negative values trigger “Reminder threshold cannot be negative.” Leave it blank or enter 0 to use the site default. The text below the field reads “Leave blank to use the system default (…).” | Blank, which uses the site default ($0.002 by default) |
+| Channel Notifications (administrators only) | Which Notifications to Receive | Whether to send a notification when a channel is automatically disabled or re-enabled, or when testing finishes for all channels. | Still appears if an administrator disables low balance alerts for the site. | On for Root, off for other administrators |
+| Upstream Model Updates (administrators only) | Which Notifications to Receive | Whether to send a summary notification when a scheduled model check detects upstream model changes or fails. | Still appears if an administrator disables low balance alerts for the site. | Off |
+| Accept Unpriced Models | Preferences | Whether to allow calls to models that an administrator hasn’t priced yet. | Described as “Allow the use of models without configured prices.” When this option is off, calling one of these models returns “Model … has not been priced by the administrator yet…” | Off |
+</div>
+
+## Set the Interface Language
+
+**Steps**
+
+1. Open the “Interface Language” dropdown in the “Language Preferences” section.
+2. Select the language you want to use.
+
+<Callout type="info" title="Tip">
+
+- Your selection is saved immediately, the interface switches languages, and “Language preference saved” appears. The setting syncs across all devices signed in to the account.
+- Available languages are 简体中文, English, Français, Русский, 日本語, Tiếng Việt, and 繁體中文.
+- API error messages are available only in Simplified Chinese, Traditional Chinese, and English. If you choose another interface language, API error messages appear in English.
+</Callout>
+
+## Check In Daily to Earn Quota
+
+**Steps**
+
+1. In the “Daily Check-in” section, click “Check In Now.”
+2. If the site has human verification enabled, complete it in the “Security Verification” dialog.
+3. Use the calendar to see the dates you checked in and the quota you earned.
+
+<Callout type="info" title="Tip">
+
+- This section appears only when an administrator enables check-in. See <a href="/en/docs/guide/feature-guide/system-settings/settings-billing#check-in-rewards" target="_blank" rel="noopener noreferrer">Billing and Payment Configuration</a>.
+- You can check in once per day, based on the server’s date. The reward is chosen at random within the range set by the administrator, added directly to “Current Balance,” and recorded as a “System” entry in the usage log.
+- If you’ve already checked in today, the button is disabled and reads “Checked In.” “Checked In” and “Today +…” appear next to the heading. The section is collapsed by default. Click the heading to expand it.
+</Callout>
+
+**Field descriptions**
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Field | Definition | Requirements and limitations | Notes |
+| --- | --- | --- | --- |
+| Total Check-ins | The total number of check-ins to date. | Tracked automatically. | — |
+| Earned This Month | The total rewards earned in the month currently displayed in the calendar. | Tracked automatically. | Updates when you switch months. |
+| Total Earned | The total rewards earned to date. | Tracked automatically. | — |
+| Calendar | Check-in status for each day. | Click the left and right arrows to switch months. | Today is highlighted. A green dot appears below each date you checked in. Hover over the date to see “Checked In” and the quota earned. |
+</div>
+
+## Choose Which Pages Appear in the Left Sidebar
+
+**Steps**
+
+1. In “Left Sidebar Personal Settings,” turn section and module toggles on or off.
+2. Click “Save Changes.”
+
+<Callout type="info" title="Tip">
+
+- Two levels of settings determine what appears in the sidebar. This section lists only the sections and pages that the administrator has enabled. You can hide any of the listed items. See <a href="/en/docs/guide/feature-guide/system-settings/settings-site#sidebar-modules" target="_blank" rel="noopener noreferrer">Site and Branding Configuration</a>.
+- Turning off a section toggle disables its module toggles. Once you save, all pages in that section are hidden.
+- “Reset to Default” turns all toggles back on. Click “Save Changes” to apply the reset.
+- These settings only hide sidebar entries. Access permissions stay the same. “Personal Profile” always appears in the avatar menu in the upper-right corner.
+- This section is hidden for the Root account. System settings determine the Root account’s sidebar.
+</Callout>
+
+**Configuration options**
+
+The table lists the options in the order they appear in the section. Sections and pages disabled by an administrator are hidden here.
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Section toggle | Module toggle | Entries controlled | Default |
+| --- | --- | --- | --- |
+| Chat Section | Playground | “Playground” in the sidebar’s “Chat” group | On |
+| Chat Section | Chat | “Chat” in the sidebar’s “Chat” group | On |
+| Console Section | Dashboard | “Overview” and “Dashboard” in the sidebar’s “General” group | On |
+| Console Section | Token Management | “API Keys” | On |
+| Console Section | Usage Logs | “Usage Logs” | On |
+| Console Section | Audit Logs | “Audit Logs” | On |
+| Console Section | Drawing Logs, Task Logs | The “Task Logs” page and its “Drawing Logs” and “Task Logs” tabs. Turning off both toggles hides “Task Logs” from the sidebar. | On |
+| Personal Center Section | Wallet Management | “Wallet” in the sidebar’s “Personal” group and in the avatar menu | On |
+| Personal Center Section | Personal Settings | “Personal Profile” in the sidebar. “Personal Profile” in the avatar menu stays visible. | On |
+| Personal Center Section | Security & Access | “Security & Access” in the sidebar and in the avatar menu | On |
+</div>
+
+## Control Reference
+
+### Page Buttons and Filters
+
+<div className="[&_table]:min-w-[36rem] [&_td:first-child]:whitespace-nowrap [&_th]:whitespace-nowrap">
+| Control | Location | Description |
+| --- | --- | --- |
+| User ID | Top of the page | Click to copy the user ID. |
+| Notification Method | “Settings” section | See [Configure notification and behavior preferences](#configure-notification-and-behavior-preferences). |
+| Save Settings | Bottom of the “Settings” section | Saves the notification method, which notifications to receive, and preferences. Shows “Saving...” while the save is in progress. |
+| Interface Language | “Language Preferences” section | Saves immediately after you select a language. See [Set the interface language](#set-the-interface-language). |
+| Check In Now | “Daily Check-in” section | See [Check in daily to earn quota](#check-in-daily-to-earn-quota). |
+| Collapse / Expand | “Daily Check-in” heading | Collapses or expands the calendar. Refreshing the page restores the default state. |
+| Previous Month, Next Month | Left and right arrows above the calendar | Changes the month shown in the calendar. |
+| Section toggles, module toggles | “Left Sidebar Personal Settings” section | See [Choose which pages appear in the left sidebar](#choose-which-pages-appear-in-the-left-sidebar). |
+| Reset to Default | Bottom of “Left Sidebar Personal Settings” | Turns all toggles back on and displays “Reset to default configuration.” Click “Save Changes” to apply the reset. |
+| Save Changes | Bottom of “Left Sidebar Personal Settings” | Saves the settings and refreshes the sidebar immediately. |
+</div>
+
+## FAQ
+
+<Accordions type="multiple" className="[&_h3]:font-semibold [&_h3[data-state=open]]:bg-fd-muted [&_[role=region]>div]:border-t [&_[role=region]>div]:pt-3 [&_[role=region]>div]:pb-3 [&_[role=region]>div]:ps-9 [&_[role=region]>div]:text-sm [&_[role=region]>div]:leading-6 [&_[role=region]>div]:text-fd-muted-foreground [&_[role=region]_strong]:text-fd-foreground [&_[role=region]_p]:my-2 [&_[role=region]_ol]:my-1 [&_[role=region]_ul]:my-1 [&_[role=region]_li]:my-0.5 [&_[role=region]_table]:table-fixed [&_[role=region]_th:nth-child(1)]:w-[40%] [&_[role=region]_th:nth-child(2)]:w-[30%]">
+
+<Accordion title="I’m not receiving low balance alerts">
+**Possible causes**
+
+- An administrator disabled low balance alerts for the site, or “Low Balance Alert” is off for the account.
+- The balance was already below the threshold. Each drop below the threshold triggers only one alert. The balance must be topped up above the threshold before another alert can be sent.
+- “Email” is selected, “Notification Email” is blank, and the account has no linked email address.
+- The notification address is unreachable from the site server or is blocked by the site’s security policy.
+- The same type of notification was triggered several times in a short period, so some notifications were skipped, or the email went to spam.
+
+**Steps to resolve**
+
+1. Confirm that “Low Balance Alert” is on and check the “Reminder Threshold (…).”
+2. If “Email” is selected, fill in “Notification Email” or link an email address on the <a href="/en/docs/guide/feature-guide/user/security" target="_blank" rel="noopener noreferrer">Security & Access</a> page.
+3. Confirm that the Webhook, Bark, or Gotify address is reachable from the public internet, or switch to another notification method and save.
+4. If you still aren’t receiving alerts, ask your administrator to check the site’s notification settings.
+</Accordion>
+
+<Accordion title="The Settings section only shows “No notifications are available to you right now”">
+**Message** “No notifications are available to you right now”
+
+**Possible cause** An administrator disabled low balance alerts for the site.
+
+**Steps to resolve**
+
+1. If you need low balance alerts, contact your administrator.
+</Accordion>
+
+<Accordion title="Saving settings returns “Webhook URL cannot be empty” or another error">
+Use the exact message to identify the cause.
+
+| Message | Possible cause | Steps to resolve |
+| --- | --- | --- |
+| “Webhook URL cannot be empty”<br/>“Invalid Webhook URL” | Webhook is selected and the URL is missing or incorrectly formatted. | Enter the full URL. |
+| “Bark push URL cannot be empty”<br/>“Invalid Bark push URL” | The Bark push URL is missing or incorrectly formatted. | Enter the full URL starting with http:// or https://. |
+| “Gotify server URL cannot be empty”<br/>“Invalid Gotify server URL”<br/>“Gotify token cannot be empty” | The Gotify server URL or app token is missing or incorrectly formatted. | Enter the complete server URL and app token. |
+| “URL must start with http:// or https://” | The URL is missing http:// or https://. | Add https:// to the beginning of the URL. |
+| “Invalid email address” | The “Notification Email” format is invalid. | Correct the email address or leave it blank to use the account email. |
+| “Reminder threshold cannot be negative” | The threshold is negative. | Enter 0 or a positive number, or leave it blank. |
+| “Failed to update settings” | The network connection was interrupted or the login session expired. | Refresh the page and try again. |
+</Accordion>
+
+<Accordion title="I can’t see Daily Check-in">
+**Possible cause** An administrator hasn’t enabled the check-in feature, which is off by default.
+
+**Steps to resolve**
+
+1. If you need to check in, contact your administrator.
+</Accordion>
+
+<Accordion title="Checking in returns “Already checked in today” or another error">
+Use the exact message to identify the cause.
+
+| Message | Possible cause | Steps to resolve |
+| --- | --- | --- |
+| “Already checked in today” | You already checked in today, based on the server’s date. | Check in again the following day. |
+| “Check-in feature is not enabled” | An administrator disabled check-in. | Refresh the page. If you need to check in, contact your administrator. |
+| “Turnstile token is empty” | The site’s human verification is configured incorrectly. | Contact your administrator. |
+| “Turnstile verification failed, please refresh and try again!” | Human verification failed. | Refresh the page and try checking in again. |
+| “Check-in failed, please try again later”<br/>“Check-in failed” | The network connection was interrupted or a server error occurred. | Try again later. |
+</Accordion>
+
+<Accordion title="My balance didn’t update immediately after a successful check-in">
+The reward has been added to your balance. The displayed balance may take a moment to update.
+
+**Steps to resolve**
+
+1. Refresh the page and check “Current Balance.”
+2. In <a href="/en/docs/guide/feature-guide/user/log" target="_blank" rel="noopener noreferrer">Usage Logs</a>, select “System” as the log type to see the check-in entry.
+</Accordion>
+
+<Accordion title="A page is missing from the sidebar">
+**Possible causes**
+
+- The corresponding module or section was turned off in “Left Sidebar Personal Settings,” and the change was saved.
+- An administrator hid the page in system settings.
+- Turning off both “Drawing Logs” and “Task Logs” hides “Task Logs” from the sidebar. Turning off just one hides only its tab on the page.
+
+**Steps to resolve**
+
+1. In “Left Sidebar Personal Settings,” turn on the corresponding section and module, then click “Save Changes.” You can also click “Reset to Default” and then “Save Changes.”
+2. If “Personal Profile” is missing from the sidebar, click your avatar in the upper-right corner and select “Personal Profile.”
+3. If the corresponding toggle is missing or the page is still hidden after you turn the toggle on, an administrator has hidden the page. Contact your administrator.
+</Accordion>
+
+<Accordion title="API error messages are still in English after I change the interface language">
+API error messages are available only in Simplified Chinese, Traditional Chinese, and English. If you choose another interface language, API error messages appear in English.
+
+**Steps to resolve**
+
+1. To receive API error messages in Chinese, select “简体中文” or “繁體中文” under “Interface Language.”
+</Accordion>
+
+<Accordion title="Calling a model returns “Model … has not been priced by the administrator yet…”">
+**Message** “Model … has not been priced by the administrator yet. Please contact the site administrator to enable this model.”
+
+**Possible cause** An administrator hasn’t configured a price for the model, and “Accept Unpriced Models” is off for the account.
+
+**Steps to resolve**
+
+1. Ask your administrator to configure a price for the model.
+2. If you need to use the model immediately, turn on “Accept Unpriced Models” under “Preferences” and click “Save Settings.” This may result in unexpectedly high charges.
+</Accordion>
+
+<Accordion title="How do I change my display name, username, email address, or group?">
+The display name, username, and group are read-only on this page. You can link or change your email address on the “Security & Access” page.
+
+**Steps to resolve**
+
+1. To link or change your email address, open <a href="/en/docs/guide/feature-guide/user/security" target="_blank" rel="noopener noreferrer">Security & Access</a> and go to “Account Linking.”
+2. To change your display name, username, or group, contact your administrator.
+</Accordion>
+
+<Accordion title="Left Sidebar Personal Settings is missing from the page">
+This section is hidden for the Root account, whose sidebar is determined by system settings. The section appears for all other accounts.
+</Accordion>
+
+</Accordions>
+
+## Related Documentation
+
+- <a href="/en/docs/guide/feature-guide/user/security" target="_blank" rel="noopener noreferrer">Security & Access</a> — Change your password, link accounts, set up two-step verification and Passkeys, and manage login sessions and access tokens.
+- <a href="/en/docs/guide/feature-guide/user/wallet" target="_blank" rel="noopener noreferrer">Wallet</a> — Top up, redeem quota, purchase subscription plans, and transfer referral rewards.
+- <a href="/en/docs/guide/feature-guide/user/log" target="_blank" rel="noopener noreferrer">Usage Logs</a> — Review quota changes, including check-in rewards.

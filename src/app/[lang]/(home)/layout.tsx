@@ -18,9 +18,12 @@ import {
   FileCode,
   BookOpen,
   Puzzle,
+  Blocks,
+  ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
 import { getLocalePath } from '@/lib/i18n';
+import { privacyGatewayUrl } from '@/lib/ecosystem';
 
 // Navigation items configuration
 const NAV_ITEMS = [
@@ -40,9 +43,10 @@ const i18nText: Record<
     title: { text: 'Documentation', desc: '' },
     apiDocs: { text: 'Apifox Playground', desc: '' },
     skills: { text: 'Skills', desc: '' },
+    privacyGateway: { text: 'Privacy Gateway', desc: '' },
     start: {
       text: 'Getting Started',
-      desc: 'Learn how to deploy and configure New API.',
+      desc: 'Learn how to deploy and configure RealmAI API.',
     },
     install: {
       text: 'Installation',
@@ -62,7 +66,8 @@ const i18nText: Record<
     title: { text: '文档', desc: '' },
     apiDocs: { text: 'Apifox 操练场', desc: '' },
     skills: { text: 'Skills', desc: '' },
-    start: { text: '快速开始', desc: '学习如何部署和配置 New API。' },
+    privacyGateway: { text: '隐私网关', desc: '' },
+    start: { text: '快速开始', desc: '学习如何部署和配置 RealmAI API。' },
     install: { text: '部署安装', desc: '多种部署方式和安装指南。' },
     support: { text: '帮助支持', desc: '常见问题和社区支持。' },
     api: { text: 'API 参考', desc: '完整的 API 文档和参考指南。' },
@@ -72,7 +77,8 @@ const i18nText: Record<
     title: { text: 'ドキュメント', desc: '' },
     apiDocs: { text: 'Apifox プレイグラウンド', desc: '' },
     skills: { text: 'Skills', desc: '' },
-    start: { text: 'はじめに', desc: 'New API のデプロイと設定方法を学ぶ。' },
+    privacyGateway: { text: 'プライバシーゲートウェイ', desc: '' },
+    start: { text: 'はじめに', desc: 'RealmAI API のデプロイと設定方法を学ぶ。' },
     install: {
       text: 'インストール',
       desc: '様々なデプロイ方法とインストールガイド。',
@@ -135,6 +141,17 @@ export default async function Layout({
   const texts = getTexts(lang);
   const docsUrl = getLocalePath(lang, 'docs');
   const navItems = buildNavItems(lang, docsUrl);
+  const privacyGatewayNavText = (
+    <span className="inline-flex items-center gap-1.5">
+      {texts.privacyGateway.text}
+      <span
+        aria-hidden="true"
+        className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white"
+      >
+        New
+      </span>
+    </span>
+  );
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -158,6 +175,25 @@ export default async function Layout({
             text: texts.skills.text,
             url: `${docsUrl}/skills`,
             icon: <Puzzle />,
+          },
+          ...(lang === 'zh'
+            ? [
+                {
+                  type: 'main' as const,
+                  on: 'menu' as const,
+                  text: '插件',
+                  url: '/zh/plugins',
+                  icon: <Blocks />,
+                },
+              ]
+            : []),
+          {
+            type: 'main',
+            on: 'menu',
+            text: privacyGatewayNavText,
+            url: privacyGatewayUrl(lang),
+            icon: <ShieldCheck />,
+            external: true,
           },
           {
             type: 'main',
@@ -219,14 +255,28 @@ export default async function Layout({
             children: (
               <Link
                 href={`${docsUrl}/skills`}
-                className="inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+                className="text-fd-muted-foreground hover:text-fd-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
               >
                 {texts.skills.text}
-                <span className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">
-                  New
-                </span>
               </Link>
             ),
+          },
+          ...(lang === 'zh'
+            ? [
+                {
+                  type: 'main' as const,
+                  on: 'nav' as const,
+                  text: '插件',
+                  url: '/zh/plugins',
+                },
+              ]
+            : []),
+          {
+            type: 'main',
+            on: 'nav',
+            text: privacyGatewayNavText,
+            url: privacyGatewayUrl(lang),
+            external: true,
           },
           {
             type: 'main',

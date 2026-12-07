@@ -1,0 +1,285 @@
+---
+title: タスクプラグイン API v1 リファレンス
+description: タスクプラグインのマニフェスト、コンテキスト、ライフサイクル、ネイティブルート、ホストプロトコル、使用量、成果物、ストリーミング機能。
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout title="契約ステータスと信頼できる情報源">
+  現在のリポジトリでは、API v1 はまだ正式にリリースされていない契約としてマークされています。新しい機能は引き続き `apiVersion:
+  1` を使用する可能性がありますが、古いホストは認識しないフィールドを拒否します。以下は日本語のリファレンスです。完全なシグネチャと検証構造は、
+  [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts)、[v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)、および[元の仕様](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md)を参照してください。
+</Callout>
+
+## マニフェスト：`meta`
+
+| フィールド                    | 型                 | 説明                                                                |
+| ------------------------------- | -------------------- | ------------------------------------------------------------------- |
+| `apiVersion`                    | `1`                  | 契約バージョン                                                            |
+| `key`                           | string               | プラグイン識別子、最大30文字、マーケットプレイスのディレクトリ名と一致          |
+| `name`                          | string               | 表示名                                                            |
+| `version`                       | string               | セマンティックバージョン、バージョンディレクトリと一致                                          |
+| `author`                        | `{ name, url? }`     | 著者名は必須、URLはHTTP(S)アドレス；著者自己申告情報                 |
+| `models`                        | string[]             | サポートするモデルを宣言                                                      |
+| `fetchMode`                     | `per_task` / `batch` | 単一タスクまたはバッチポーリング                                                    |
+| `description`                   | LocalizedText        | プラグイン概要。各言語 80 カラム以内を推奨（下記「プラグイン概要の長さ」を参照） |
+| `icon`                          | string               | LobeHubアイコン名または `text` / `text:<label>`、リモートURLやインライン画像は不可 |
+| `website`                       | string               | オプションのプラグイン公式サイト、空でない場合は有効なHTTPS URL                                |
+| `sortPriority`                  | integer              | 表示順序、値が大きいほど上位；ルーティングの優先順位には影響しない                            |
+| `baseUrl`                       | string               | タイプ61チャネルが使用できるデフォルトのアップストリームアドレス                                |
+| `allowedHosts`                  | string[]             | チャネルホスト以外にアクセスを許可する追加ホスト、ポート指定可能                            |
+| `upstreams` | `("vendor" \| "new_api")[]` | 任意の上流種別。vendor は暗黙に対応し、`new_api` の宣言によりタイプ 60 の RealmAI API チャネルに紐付け可能 |
+| `auth`                          | string / object      | `none`、`api_key`、`vertex_oauth` または仕様で定義された認証オブジェクト              |
+| `channelTypes`                  | number[]             | 適応可能な古いチャネルタイプ；サードパーティプラグインは通常、タイプ61のキーバインディングを使用           |
+| `scope` | オブジェクト | リクエスト処理プラグインが対象とするモデルとチャネルタイプ |
+| `routes`                        | NativeRoute[]        | プラグイン独自のネイティブルート                                                    |
+| `protocols`                     | ProtocolClaim[]      | ホストプロトコル宣言                                                              |
+| `usageSchema` / `usageExamples` | object / array       | デフォルトの使用量フィールドと例                                                  |
+| `usageProfiles`                 | array                | モデルごとに完全な使用量スキーマと例を提供                                  |
+| `requiredCapabilities`          | string[]             | ホストがサポートする必要があるバージョン管理された機能                                          |
+| `submitResponseTypes`           | array                | アップストリーム送信応答タイプ、デフォルトは `["json"]`、`"sse"` も宣言可能                   |
+
+`baseUrl`には資格情報、クエリ文字列、フラグメントを含めることはできません。ASCIIホスト名を使用する必要があります。自己ホスト型HTTPまたはプライベートアドレスも許可されます。`allowedHosts`は `host` / `host:port` を使用し、プロトコルやパスは含みません。ポートもマッチングに参加します。デフォルトアドレスは、アクセスを許可するホストの集合を暗黙的に拡大することはありません。
+
+### リクエスト処理プラグイン
+
+`meta.scope.models` には長さ 1～128 文字の異なるモデル名を最大 100 件、`channelTypes` には new-api のチャネルタイプを表す正の整数を重複なく最大 64 件指定できます。少なくともモデルかチャネルタイプを 1 件指定してください。省略したリストや空のリストは、その項目に制限を設けません。
+
+他のホストでは、`ctx.client` に識別したクライアント名、`ctx.session` にセッションの `id` とターン番号 `turn` が入ることがあります。RealmAI API ではどちらも未設定です。
+
+### プロバイダープラグインのルート
+
+OpenAI Responses のリクエストを Anthropic Messages の上流に送るには、`incoming_path` が `/v1/responses` のルートで `converter` に `openai_responses_to_claude_messages` を指定します。上流が標準の Messages API を使う場合、`upstream_path` は `/v1/messages` です。
+
+## ローカライズされたテキスト
+
+`LocalizedText`は文字列または `en` を含む言語マッピングを使用できます。文字列は英語マッピングに正規化されます。マッチング順序は、現在の言語、主要言語、英語です。
+
+```js
+description: {
+  en: "Video generation through the vendor API",
+  zh: "通过厂商接口生成视频",
+  "zh-TW": "透過廠商介面產生影片",
+}
+```
+
+プラグインデータ内のテキストは、管理フロントエンドの翻訳キーとして使用すべきではありません。モデル名、フィールドキー、および列挙型の生の値は安定している必要があります。
+
+### プラグイン概要の長さ
+
+プラグインサイトのマーケットプレイス一覧では、`meta.description` がプラグイン名の下に 1 行で表示され、収まらない部分は省略記号で切り詰められます。各言語の概要は 80 カラム以内に収めてください。中国語・日本語・韓国語の文字と全角記号は 1 文字 2 カラム、その他の文字は 1 カラムと数えます。漢字なら約 40 文字、英語なら約 80 文字で、デスクトップのブラウザーウィンドウでは一覧の 1 行に収まります。ウィンドウが狭い場合やスマートフォンでは、表示される文字数はさらに少なくなります。
+
+- 先頭にベンダー名または製品名と主な機能を書き、切り詰められてもどのプラグインか分かるようにします。
+- モデルのバリエーション、モード、エンドポイント、課金の詳細を列挙せず、モデルファミリーと主な機能を書きます。詳細は使い方ガイドに書きます。
+- 翻訳ごとに長さを確認します。同じ内容でも、英語は中国語より多くのカラムを使うことがよくあります。
+- 例：`Shengshu Vidu video generation (text-to-video, image-to-video, first-and-last-frame, and reference-to-video)`（108 カラム）は `Shengshu Vidu video generation from text, images, keyframes or references`（73 カラム）に短くできます。`快手可灵视频生成（文生视频、图生视频）` は 38 カラムです。
+- これは記述上の推奨事項です。ホストが検査するのは各言語 512 文字以内という上限だけです。
+
+## ライフサイクル フック
+
+| エクスポート                     | 入力                                    | 主な戻り値                                |
+| ------------------------ | --------------------------------------- | ------------------------------------------- |
+| `buildSubmitRequest`     | `DriverContext`                         | HTTPリクエスト記述子                             |
+| `parseSubmitResponse`    | ctx、`{ statusCode, headers, body }`    | `{ taskId, taskData?, immediate?, state? }` |
+| `buildQueryRequest`      | `TaskQueryContext`                      | 単一タスククエリ記述子、`per_task` の場合は必須           |
+| `parseTaskResult`        | クエリコンテキスト、body、`{ status, headers }` | 標準化されたステータス、オプションの進捗/理由/結果など            |
+| `buildBatchQueryRequest` | バッチコンテキスト、タスク配列                    | バッチクエリ記述子、`batch` の場合は必須                |
+| `parseBatchResult`       | バッチコンテキスト、ボディ、HTTP情報             | 各項目に `taskId` を含む結果配列、`batch` の場合は必須    |
+
+すべてのプラグインが `meta` をエクスポートします。バッチ処理を含むタスクプラグインは、`buildSubmitRequest`、`parseSubmitResponse`、`parseTaskResult` もエクスポートします。
+
+送信時、ホストは `200`、`201 Created`、`202 Accepted` を含む上流のすべての 2xx ステータスを受け入れ、`{ statusCode, headers, body }` を `parseSubmitResponse` に渡します。それ以外のステータスではフックを実行せず、上流のステータスとレスポンスボディを含むエラーとして送信を失敗させます。
+
+標準ステータスには、`NOT_START`、`SUBMITTED`、`QUEUED`、`IN_PROGRESS`、`SUCCESS`、`FAILURE`、`UNKNOWN` が含まれます。不明なステータスは `UNKNOWN` を返します。不明な結果をデフォルトで処理中と見なすことはできません。
+
+ポーリング時、アップストリーム応答のHTTPステータスもホストの判定に関与します。404/410は失敗と返金につながり、401/403、429、5xx、および転送エラーはポーリング失敗として累積されます。`TASK_POLL_MAX_FAILURES`（デフォルト20）に達すると失敗クリーンアップに入り、タスクタイムアウトメカニズムは依然として外側の期限条件です。
+
+## リクエストとクエリコンテキスト
+
+`DriverContext`は、正規化された `requestBody`、リクエストヘッダー、アクション、`model` / `upstreamModel`、チャネル `baseUrl`、認証情報、ファイル参照、公開タスクID、およびオプションの `originTasks` を提供します。
+
+`TaskQueryContext`は、保存されたタスクから再構築されます。
+
+| フィールド                      | 意味                               |
+| ------------------------- | ---------------------------------- |
+| `taskId`                  | アップストリームタスクID                        |
+| `publicTaskId`            | RealmAI API 公開タスクID                |
+| `model` / `upstreamModel` | ユーザーモデル名とチャネルマッピング後のアップストリームモデル名 |
+| `action`                  | 永続化された標準化操作               |
+| `data`                    | 現在の `Task.Data` スナップショット              |
+| `state`                   | プラグイン固有のポーリング間ステータス               |
+| `baseUrl` / 認証フィールド      | 現在使用中のチャネル情報                 |
+
+クエリ側には `requestBody` がありません。保存されるフィールド名は `data` であり、`raw` エイリアスは存在しません。解析フックが `state` を省略した場合、元の状態が保持されます。明示的に返された場合にのみ更新されます。リクエストとステータス入力は読み取り専用と見なすべきであり、モジュールグローバル変数にタスクデータを保存することに依存すべきではありません。
+
+### フック引数と戻り値
+
+フックの引数は、入れ子のオブジェクトや配列も含めて読み取り専用として扱います。通常の JSON 入力はコピーせずに渡され、初めて読み取られるときに変換されます。それ以外の値はホストの JSON コーデックで正規化されます。フック内での代入はその呼び出し内だけに反映されます。ホストに渡す値は明示的に返してください。変更可能な独立したコピーが必要なら、`json-clone@1` を宣言して `utils.json.clone(value)` を使います。
+
+フックの終了後、引数やその入れ子の値をモジュール変数に保持しないでください。ランタイムはリクエスト間で再利用されるため、保持した参照から後続のリクエストが以前のデータを読み取れたり、元のデータがメモリに残り続けたりします。ポーリング間で保持するデータは、戻り値の `state` で渡します。
+
+ホスト側の統合コードも、渡した値を変更してはいけません。入力をそのまま返すと元の Go 値が戻る場合があるため、戻り値の変更やファイルプレースホルダーの置換前にコピーします。共有 Go map の並行変更はプロセスを終了させる可能性があります。JavaScript で作成された整数は `int64`、それ以外の数値は `float64` として戻ります。そのまま返されたホスト値は元の Go 型を保つため、数値を読むコードはサポートされるすべての数値型を扱う必要があります。
+
+任意の使用量フックと成果物フックの有無は、プラグインの読み込み時に一度だけ判定します。その時点で `undefined` のエクスポートは、後から代入しても存在しないものとして扱われます。すでに存在する呼び出し可能なバインディングは動的に参照されます。
+
+### 上流種別とゲートウェイ間接続
+
+`meta.upstreams` には `vendor` と `new_api` を重複なく指定できます。`vendor` は既定で有効です。同じプラグインを導入した上流の RealmAI API ゲートウェイを使う場合は `new_api` を宣言します。タイプ 60 のチャネルは `setting.task_plugin_key` または `setting.task_extend_plugin_keys` でプラグインを指定します。60 と 61 は予約済みです。複数のプラグインが `channelTypes` に同じ従来型チャネルを指定できます。
+
+ホストは `DriverContext`、`TaskQueryContext`、`BatchQueryContext`、`buildContentRequest` のコンテキストに `{ kind: "vendor" }` または `{ kind: "new_api" }` の `ctx.upstream` を渡します。フィールドがない場合は `vendor` として扱います。`new_api` ではベンダーのパスをそのまま使わず、`/doubao/api/v3/...` や `/ali/api/v1/...` など、プラグイン自身のネイティブパスを構築します。既にパスが一致する場合やホストプロトコルのみを使う場合、プレフィックスの変更は不要です。
+
+タイプ 60 では、ホストが `authHeader` を `Bearer <channel key>`、`apiKey` をチャネルキーに設定済みで、ベンダーの OAuth/JWT 認証処理は実行しません。送信結果の解析は上流プラグインのネイティブ応答に対応し、照会にはそのゲートウェイが返す公開タスク ID を使います。`upstreams` は API v1 の追加拡張です。古いホストは未知のフィールドを拒否するため、導入前にホストを更新してください。
+
+
+## HTTP記述子とファイル
+
+構築フックは `{ url, method?, headers?, body?, ... }` を返し、ホストによって検証および送信されます。JSONはデフォルトのボディタイプですが、`bodyType: "multipart"` と `parts` を使用してマルチパートを構築することもできます。
+
+インバウンドボディはホストによって以下の結合型に統一的に解析されます。
+
+```ts
+type RequestBody =
+  | { kind: 'json'; value: unknown }
+  | { kind: 'form'; fields: Record<string, readonly string[]> }
+  | {
+      kind: 'multipart';
+      fields: Record<string, readonly string[]>;
+      files: readonly FileReference[];
+    }
+  | { kind: 'none' };
+```
+
+ファイルは `{ ref, field, filename, mimeType, size }` としてのみJavaScriptに参照として渡され、プラグインはファイルのバイトを直接読み取ることはできません。マルチパートのアウトバウンドでは `parts[].fileRef` を使用します。JSONのアウトバウンドではプレースホルダーを埋め込むことができ、ホストによってエンコードされたコンテンツに置き換えられます。
+
+```js
+{ __fileRef: "request_file:input_reference", encoding: "base64" }
+{ __fileRef: "request_file:input_reference", encoding: "dataUrl", mimeType: "image/png" }
+```
+
+プレースホルダーはオプションで `maxBytes` を指定できます。ホストは引き続きファイルサイズの上限と総量チェックを実行します。参照をファイルパスとして扱うことはできません。
+
+同じフィールド（例：`image[]`）に複数のファイルを送信できます。各ファイルの `ref` は独立しており、最初は `request_file:<field>`、以降は `request_file:<field>#<index>` です（0 起点なので 2 番目は `#1`）。`parts[].fileRef` や JSON プレースホルダーには対応する `files[].ref` をそのまま使い、手作業で参照を組み立てたり、同じフィールドの複数ファイルを一つの参照にまとめたりしないでください。
+
+## ネイティブルートとホストプロトコル
+
+### ネイティブルート
+
+`meta.routes`はプラグイン独自のURLを定義し、関数名は `native` オブジェクト内の同期関数を指します。
+
+```js
+routes: [
+  {
+    method: 'POST',
+    path: '/vendor/jobs',
+    type: 'submit',
+    decode: 'create',
+    render: 'created',
+  },
+  {
+    method: 'GET',
+    path: '/vendor/jobs/:task_id',
+    type: 'query',
+    render: 'status',
+  },
+];
+```
+
+- `submit` / `dynamic` は `decode` と `render` を指定する必要があります。queryは `render` のみを指定し、デコーダを宣言することはできません。
+- queryのタスクパラメータ名はデフォルトで `task_id` ですが、`taskIdParam` で指定できます。
+- デコーダは `{ kind: "submit", model, action?, requestBody?, originTaskIds? }` またはクエリインテントを返します。
+- `routes[].models` はsubmit/dynamicのトップレベルモデルを制限できますが、queryには使用できません。モデルがベンダーボディ内にネストされている場合は、デコーダが判断すべきです。
+- ホストは認証、所有権、タスクの永続化を担当し、レンダラーは外部応答のみを処理します。フックがスローするエラーメッセージは呼び出し元に返される可能性があるため、読みやすく機密データを含まないエラーテキストを使用すべきです。
+
+組み込みプラグインもアップロードしたプラグインも、宣言したパスと `/{key}` 配下のパスで利用できます。たとえば、key が `demo-task` のプラグインが `POST /v1/systemone` を宣言すると、`/v1/systemone` と `/demo-task/v1/systemone` の両方で呼び出せます。パスの先頭セグメントが key 自体またはその真の接頭辞（`alibaba` の `/ali/...` など）の場合は、そのアドレスを使い、別のパスは追加しません。
+
+同じ HTTP メソッドのホストルートと、その末尾スラッシュのリダイレクトが優先されます。先頭セグメントが別のプラグインの key や組み込みプラグイン固有の接頭辞に当たるトップレベルパスも登録されません。`/{key}` 付きのアドレスは利用でき、プラグイン一覧（`GET /api/plugin/task`）と詳細の `skipped_routes` に、`GET /v1/models` などの除外された宣言が表示されます。ホストの Video 取得と Gemini `predictLongRunning` は特定の条件で先にプラグインへ渡されます。条件は [Manifest の説明](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest)を参照してください。
+
+`/v1/tasks`、`/assets`、またはコンソールの予約パスと交差するルートはコンパイルに失敗します。プラグインの key には、`api`、`v1`、`v1beta`、`mj`、`pg`、`dashboard` などのホストルートの接頭辞や、組み込みプラグイン固有の接頭辞を使えません。競合する key はコンパイル時またはルート登録時に拒否されます。
+
+`originTaskIds`は公開タスクIDを使用します。ホストは所有権とチャネルの一貫性をチェックした後、内部アップストリームIDを含む `originTasks` をドライバーに注入します。これは外部レンダラーには渡されません。
+
+### 結果の保持
+
+`routes[].retainResult` は submit/dynamic ルートの任意の真偽値で、既定値は `true` です。query ルートには指定できません。成功する送信がすべて即時完了する場合のみ `false` にします。即時終端結果では `task.data` を永続化せず、その後のネイティブ照会、Responses/Video 取得、成果物一覧・コンテンツ取得ではタスクが見つかりません。課金とログ用のタスク記録は残り、送信プレゼンターはメモリ内の完全なデータを受け取ります。完了時の使用量フックもデータ破棄前に実行されます。
+
+`false` を宣言したルートが非同期タスクを返した場合、ホストは結果を保持して警告を記録します。Responses と Video は常に結果を保持します。Image の即時終端結果は作成応答に直接含まれ、結果データは保持されませんが、リクエスト内のポーリングで完了した結果は保存済みスナップショットを保持します。破棄済み結果を参照する場合、`originTasks[].data` は `null` です。古いホストは `retainResult` を拒否します。
+
+`openai_image` と `retainResult: false` のネイティブルートでは、送信時の応答、個々の SSE イベント、即時完了した `taskData` の上限は `MAX_FILE_DOWNLOAD_MB`（既定 64 MiB）です。保存する送信データとプラグインが蓄積する状態はそれぞれ 1 MiB までです。
+
+### ホストプロトコル
+
+`meta.protocols`はホストによって一元管理されるプロトコルパスを宣言します。これらのパスを `meta.routes` にコピーすべきではありません。
+
+| プロトコル               | ホストパス                                                                       | プラグインエクスポート                                           |
+| ------------------ | ------------------------------------------------------------------------------ | -------------------------------------------------- |
+| `openai_video`     | `POST /v1/videos`、`GET /v1/videos/{id}`、`GET / HEAD /v1/videos/{id}/content` | `protocols.openai_video.decodeRequest` と `render` |
+| `openai_responses` | `POST /v1/responses`、`GET /v1/responses/{id}`                                 | `decodeRequest`、およびパターンにマッチするレンダリングフック          |
+| `openai_image` | `POST /v1/images/generations`、`POST /v1/images/edits` | `protocols.openai_image.decodeRequest` と `render` |
+
+Responsesは、オブジェクト形式で `supports` を明示的に宣言する必要があります。`stream` は `renderEvents` を要求し、`sync` または `background` は `renderFinal` を要求します。必要なフックが不足している場合、または宣言されたパターンで使用されていないフックをエクスポートしている場合、いずれも拒否されます。
+
+デコーダは候補のフィルタリングとチャネル選択後に複数回実行される可能性があるため、決定性を維持する必要があります。複数のプラグインが同じプロトコル下のモデルを共有できますが、実際のプラグインは選択されたチャネルによって決定されます。
+
+ビデオレンダラーはJSONオブジェクトを返す必要があります。ホストは標準のID、モデル、ステータス、時間フィールドを上書きし、ルールに準拠するベンダー拡張を保持します。Responsesの成功結果は、ホストが注入する `ctx.artifacts[key].url` を介して成果物を参照します。
+
+### OpenAI Image プロトコル
+
+`"openai_image"` または `{ name: "openai_image", models: [...] }` を宣言し、`supports` は指定しません。`openai_video` と同様にリクエストモードはなく、どちらも文字列またはモデル制限付きのオブジェクトで宣言できます。生成は JSON、編集は JSON または multipart を受け付けます。ホストは `ctx.model` を固定し、`ctx.operation: "generate" | "edit"` を渡します。
+
+`decodeRequest` と `render` を実装します。同期上流は `parseSubmitResponse` から終端の `immediate` を返します。非同期上流はタスク ID を返し、ホストがクライアントのリクエスト内で通常の照会フックを使って完了を待ちます。`TASK_PLUGIN_PROTOCOL_TIMEOUT_SECONDS` の既定値は 600 秒で、超過すると 504 `task_timeout` を返します。タイムアウトやクライアント切断後も、送信済みタスクはバックグラウンドで完了・精算されます。終端失敗は理由とともに 400 を返します。
+
+成功時の `render(ctx, task)` は `data` 配列を持つオブジェクトを返します。各要素は `{ url }` または `{ b64_json }` で、`revised_prompt` を追加できます。ホストは未指定の `created` を補います。`response_format: "b64_json"` では画像 URL を取得して Base64 を追加し、元の URL も保持します。取得に失敗した場合は警告を記録し、URL を残します。このフックに `ctx.artifacts` は渡されず、画像 URL は上流結果から取得します。
+
+`openai_image` では、選択したチャネルが JSON または multipart のテキストフィールドにパラメーターの上書きを適用してから、最後の `decodeRequest` がリクエストを検証します。アップロードしたファイルの参照は保持されます。再試行ごとに元のリクエストを使います。上流モデルの変更にはチャネルのモデルマッピングを使ってください。`render` とホストは最後の試行で適用された `response_format` を使います。
+
+## 使用量フック
+
+オプションで `extractUsage`、`extractUsageOnSubmit`、および `extractUsageOnComplete` をエクスポートできます。これらはそれぞれ、リクエスト、送信結果、または完了結果から使用量を抽出します。使用量の事実を返し、価格やクォータは返しません。選択されたスキーマで宣言されたフィールドは、その検証規則を満たす必要があります。
+
+`usageProfiles` はモデルごとの完全なスキーマと例を提供し、既定値とのマージや継承は行いません。実行時は最終的な上流モデルを優先します。その名前に profile がない場合（ベンダーのエンドポイント ID にマッピングされた場合など）はクライアント側モデルに、さらにプラグインの既定値にフォールバックします。保存済み価格は自動移行されません。詳しくは[使用量と課金](/ja/docs/plugins/billing)を参照してください。
+
+モデルの profile からフィールドを削除しても、公開済みのキーは、既存の料金を変えない値（`0`、`false`、または最初に宣言された列挙値）で報告し続けます。これにより、単一プラグインのモデルの保存済み式はその値を引き続き参照できます。式を編集する場合は現在のスキーマに従い、共有モデルでは各プロバイダーのフィールド互換性を引き続き確認します。
+
+数値フィールドの `description` は課金対象と単価を表す名称（例：`Image generation unit price` / `图片生成单价`）にします。実際の値は引き続き使用量です。単位は `unit`、個数の表示単位は `unitLabel`、列挙値の表示名は `enumLabels` に入れます。動作・真偽値・列挙型の説明はそれぞれ動作、`true` が表す状態、条件を示します。翻訳は同じ意味とし、具体的な価格、プロトコルの詳細、文末の句読点を含めません。
+
+## 成果物とコンテンツリクエスト
+
+成果物フックはペアでエクスポートする必要があります。
+
+- `listArtifacts(task)`：永続化されたデータから安定した `{ key, type, mimeType? }` のリストを投影します。2つ目の永続化レコードや一時的なダウンロードURLは返しません。
+- `buildContentRequest(ctx)`：選択された成果物キー、データ、プロダクションバージョン、アップストリームタスクID、チャネル情報、および安全なRange/条件付きリクエストヘッダーに基づいて、今回の読み取り記述子を構築します。
+
+チャネル資格情報付きのコンテンツリクエストは、チャネルホストまたは `allowedHosts` にのみアクセスできます。公開動的CDNは `credentialless: true` を使用できます。この場合、GET/HEADのみが許可され、プラグインヘッダーやボディを添付することはできません。ホストは初期アドレスとリダイレクトをチェックします。
+
+資格情報を使う `buildContentRequest` の URL がタスクのチャネルのベース URL と同一オリジン（スキーム、ホスト名、実効ポートが同じ）の場合、ゲートウェイはそのチャネルの HTTP クライアントとプライベート上流の設定を使います。リダイレクト先も同一オリジンに限ります。`allowedHosts` を含む他のオリジンと、資格情報を使わないリクエストには、ホスト全体のネットワーク制限が適用されます。
+
+ホストの成果物リンクは `TaskPublicAddress` を使用し、デフォルトでは `ServerAddress` にフォールバックします。マルチノードは有効な `CRYPTO_SECRET` を共有する必要があります。これをローテーションすると、発行済みのすべてのアドレスが無効になります。
+
+## 即時完了、SSE、およびホスト機能
+
+`parseSubmitResponse`は `immediate` 最終状態の結果を返すことができ、ホストが送信段階で永続化と決済を完了できるようにします。これらのタスクはポーリングを継続しません。
+
+アップストリーム送信でSSEを使用する場合、`submitResponseTypes: ["json", "sse"]` を宣言し、記述子で `responseType: "sse"` を選択します。
+
+| モード       | 必要な宣言とエクスポート                                                          | データフロー                                                                                     |
+| ---- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| スナップショット | `parseSubmitEvent`                                                      | 各イベントは `{ state, done }` を返し、終了後、完全なstateが `parseSubmitResponse` のボディとして使用されます        |
+| インクリメンタル | `requiredCapabilities: ["submit-sse-delta@1"]`、`parseSubmitEventDelta` | `{ changes, state, done }` を返し、ホストは `set` / `append` / `appendText` を適用し、完了後にボディを形成します |
+
+ホストは返された SSE の `state` を、次のイベントの `previousState` として渡します。`previousState` を変更しても新しい状態を返さなければ、その変更は保持されません。型付き配列など通常の JSON 以外の状態は JSON エンコードで正規化されます。各イベントの状態は実際のエンコード後のサイズで検証され、後で小さい状態に置き換わる中間状態も対象です。
+
+ランタイムをプールに戻す前にキャンセルコールバックの終了を待ち、エンジンが保持する呼び出し引数への参照を解放します。モジュール変数に保持された値は、そのデータを引き続き保持します。上流イベントを待つ間、JavaScript の実行枠は占有しません。
+
+SSEモードは、アップストリームイベントをクライアントに直接透過的に渡しません。プラグインはイベントのセマンティクスと終了条件を解釈し、ホストは接続、フレーム解析、サイズ制限、タイムアウトを管理します。アップストリームSSEの受け入れに成功した後の読み取り失敗は、自動的に送信を再試行せず、重複する課金タスクの作成を回避します。
+
+`json-clone@1` は、変更可能な独立したJSONスナップショットを作成するための同期的な `utils.json.clone(value)` を提供します。その他のツールには、時間、UUID、Base64、HMAC、JWT、およびVolc署名ツールが含まれます。完全なシグネチャは型宣言を参照してください。`requiredCapabilities` は正確なバージョンを宣言する必要があります。不明またはサポートされていない機能は、ロード時に拒否されます。
+
+`utils.json.clone` が受け取れる JSON はエンコード後 4 MiB まで、ルートからの深さは 32、ノード数は 32,768 までです。`utils.fetch` を利用できるフックでは、1 回の実行につき最大 4 回リクエストできます。制限時間は 1 回 15 秒、合計 30 秒です。応答本文は 1 件 4 MiB、合計 8 MiB までで、失敗や中断までに読み取ったバイトも合計に含みます。
+
+## 管理および診断インターフェース
+
+ルート管理インターフェースは `/api/plugin/task` にあり、アップロード、バージョンアクティベーション、ステータス切り替え、削除、マーケットプレイスソース、ドライラン、および `/runtime/status` を含みます。これらの管理操作は、APIキーを使用してアクセスする `/v1/tasks` とは異なる権限体系です。
+
+ランタイムは完全な世代としてアトミックに公開されます。リクエストは固定の世代を使用し、バックグラウンドポーリングは更新されたプラグインを使用する可能性があります。マルチノードのトラブルシューティングでは、データベースのオーバーライドリビジョンを比較すべきであり、各ノードの自動インクリメントされる世代番号を直接比較することはできません。
+
+デバッグ手順については[開発ガイド](/ja/docs/plugins/development)を、リリースチェックについては[公開仕様](/ja/docs/plugins/publishing)を参照してください。
