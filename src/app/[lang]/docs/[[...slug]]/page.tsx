@@ -12,8 +12,6 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { Feedback } from '@/components/feedback';
 import { LLMCopyButton, ViewOptions } from '@/components/page-actions';
 import { onRateAction } from '@/lib/github';
-import path from 'node:path';
-import { readFile } from 'node:fs/promises';
 import { i18n } from '@/lib/i18n';
 import { createPageMetadata } from '@/lib/metadata';
 
@@ -26,13 +24,6 @@ export default async function Page(props: {
   params: Promise<{ lang: string; slug?: string[] }>;
 }) {
   const { slug, lang } = await props.params;
-
-  // Only allow pages under modules configured in meta.json
-  if (slug) {
-    const metaPath = path.join(process.cwd(), 'content/docs', lang, 'meta.json');
-    const meta = JSON.parse(await readFile(metaPath, 'utf8'));
-    if (!meta.pages.includes(slug[0])) notFound();
-  }
 
   const page = source.getPage(slug, lang);
   if (
@@ -103,13 +94,6 @@ export async function generateMetadata(props: {
   params: Promise<{ lang: string; slug?: string[] }>;
 }): Promise<Metadata> {
   const { slug, lang } = await props.params;
-
-  // Only allow pages under modules configured in meta.json
-  if (slug) {
-    const metaPath = path.join(process.cwd(), 'content/docs', lang, 'meta.json');
-    const meta = JSON.parse(await readFile(metaPath, 'utf8'));
-    if (!meta.pages.includes(slug[0])) notFound();
-  }
 
   const page = source.getPage(slug, lang);
   // The page owns redirects for translations that are not available yet.

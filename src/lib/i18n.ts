@@ -2,7 +2,8 @@ import { defineI18n } from 'fumadocs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'zh',
-  fallbackLanguage: null,
+  // 缺翻译时回退到英文，避免上游新增页面在中文站缺页
+  fallbackLanguage: 'en',
   languages: ['en', 'zh', 'ja'],
   parser: 'dir',
 });
