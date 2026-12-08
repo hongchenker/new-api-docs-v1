@@ -486,12 +486,12 @@ export function formatReleasesMarkdown(
   markdown += `import { Callout } from 'fumadocs-ui/components/callout';\n\n`;
 
   // Add warning information
-  const currentTime = new Date()
-    .toLocaleString('zh-CN', {
-      timeZone: 'Asia/Shanghai',
-      hour12: false,
-    })
-    .replace(/\//g, '-');
+  // 用数据自身的发布时间而不是构建时刻，保证同一份 releases 反复构建得到相同文件
+  const latestPublishedAt = releases[0]?.published_at ?? '';
+  const currentTime = formatTimeToChina(latestPublishedAt, lang).replace(
+    ` ${i18n.timeSuffix}`,
+    ''
+  );
 
   markdown += `<Callout type="warn" title="${i18n.warningTitle} ${currentTime}">\n`;
   markdown += `${i18n.warningDesc}\n`;
@@ -569,6 +569,15 @@ export async function generateChangelog() {
       const dir = path.dirname(outputPath);
       if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true });
+      }
+
+      // Write only when content changed, so repeated builds keep the tree clean
+      if (
+        fs.existsSync(outputPath) &&
+        fs.readFileSync(outputPath, 'utf-8') === markdown
+      ) {
+        console.log(`✓ Unchanged: ${outputPath}`);
+        continue;
       }
 
       // Write file
