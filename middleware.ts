@@ -15,6 +15,16 @@ export default function middleware(
 ) {
   const { pathname } = request.nextUrl;
 
+  // 浏览器未声明受支持的语言时，按 defaultLanguage 直接进入中文文档
+  if (
+    pathname === '/' &&
+    !/\b(zh|en|ja)\b/i.test(request.headers.get('accept-language') ?? '')
+  ) {
+    return NextResponse.redirect(
+      new URL(`/${i18n.defaultLanguage}/docs`, request.url)
+    );
+  }
+
   // Redirect /:lang to /:lang/docs (skip RSC requests)
   if (/^\/[a-z]{2}$/.test(pathname) && !pathname.includes('_rsc')) {
     return NextResponse.redirect(new URL(`${pathname}/docs`, request.url));
