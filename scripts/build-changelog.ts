@@ -5,6 +5,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { applyBrandRules } from './brand-rules';
 
 // Configuration
 const SOURCE_REPO = process.env.SOURCE_REPO || 'QuantumNous/new-api';
@@ -550,7 +551,10 @@ export async function generateChangelog() {
     for (const lang of languages) {
       console.log(`\n📝 Generating ${lang.toUpperCase()} version...`);
 
-      const markdown = formatReleasesMarkdown(releases, lang);
+      // 上游 Releases 正文带 New API 品牌，写入前统一替换为本站品牌
+      const markdown = applyBrandRules(
+        formatReleasesMarkdown(releases, lang)
+      ).output;
       const outputPath = path.join(
         process.cwd(),
         'content',
